@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 228" role="img" aria-labelledby="title desc">
+<title id="title">Before and after: bumper setback</title>
+<desc id="desc">Two schematic vehicle side views. The orange front bumper mark moves back after the test. Not to scale.</desc>
+<rect width="960" height="228" rx="16" fill="#101925"/>
+<rect x="22" y="23" width="422" height="182" rx="12" fill="#182536" stroke="#304353"/>
+<rect x="516" y="23" width="422" height="182" rx="12" fill="#182536" stroke="#304353"/>
+<g fill="#b5c9df" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="2">
+<text x="48" y="56">01 / BEFORE</text><text x="542" y="56">02 / AFTER</text>
+</g>
+<g stroke="#6b859e" stroke-width="1" stroke-dasharray="5 5"><path d="M90 83v88m303-88v88M584 83v88m303-88v88"/></g>
+<g fill="#223d54" stroke="#b8d8f0" stroke-width="3.5" stroke-linejoin="round">
+<path d="M90 139v-21l33-8 45-36h120l49 33 46 7 10 12v24H90z"/>
+<path d="M584 139v-21l33-8 45-36h120l47 33 24 5 10 10-7 10 7 10-4 8H584z"/>
+</g>
+<g fill="none" stroke="#72a5c3" stroke-width="2" stroke-linejoin="round"><path d="m141 106 36-26h107l37 26zm96-25v24"/><path d="m635 106 36-26h107l37 26zm96-25v24"/></g>
+<g fill="#0f1927" stroke="#91adc4" stroke-width="3"><circle cx="153" cy="151" r="17"/><circle cx="330" cy="151" r="17"/><circle cx="647" cy="151" r="17"/><circle cx="824" cy="151" r="17"/></g>
+<g fill="none" stroke="#ffb762" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M393 120v29m466-30v30M470 114h20m-7-7 7 7-7 7"/>
+<path d="M859 176h28m-21-5-7 5 7 5m14-10 7 5-7 5" stroke-width="2"/>
+</g>
+<text x="887" y="195" text-anchor="end" fill="#ffce93" font-family="system-ui, sans-serif" font-size="12">ILLUSTRATIVE / NOT TO SCALE</text>
+</svg>

@@ -1,39 +1,53 @@
-# How Deep Is the Crush?
+<h1 align="center">How Deep Is the Crush?</h1>
 
-**Can synthetic images of intermediate damage improve crush-depth estimates from real crash-test photos?**
+<p align="center">
+  <img src="assets/crush-banner.svg" alt="A schematic of a vehicle before and after a crash test, with the front bumper marked" width="960">
+</p>
 
-**Generative AI course project · HIT · Proposal and feasibility stage**
+<p align="center">
+  <strong>Two photos. One measurement.</strong><br>
+  Can AI-generated intermediate damage make that measurement more accurate?
+</p>
 
-[Project proposal (PDF)](slides/project-proposal.pdf) · [Experiment plan](docs/experiment-plan.md) · [Data notes](data/README.md)
+<p align="center">
+  <a href="slides/project-proposal.pdf"><strong>Proposal PDF</strong></a> |
+  <a href="docs/experiment-plan.md">Experiment plan</a> |
+  <a href="data/README.md">Data notes</a>
+</p>
 
-## What we estimate
+## From a photo pair to millimetres
 
-The input is a pair of side-view photos of the **same vehicle**, before and after a controlled frontal crash test. The output is an estimate of **X20 in millimetres**: how much the distance from the rear reference point to the left side of the front bumper shortened. X20 is not the maximum crush depth, a damage grade, or a speed estimate.
+Put two side-view photos of the **same vehicle** side by side: one before a controlled frontal crash test and one after. We estimate **X20**, the change in distance from a rear reference point to the left side of the front bumper. It's a specific bumper measurement, not the maximum crush depth, a damage grade, or an estimate of speed.
 
-The central idea is to learn from intermediate crush states created with diffusion. They provide **relative order**, not invented millimetre labels. Real pairs provide the numerical measurements from crash-test reports.
+> **A real example:** In NHTSA test **14127**, the distance for a Ford Maverick went from **5,040 mm** to **4,829 mm**. The difference is **211 mm**. That's a measurement from the report, not a prediction. See appendix A2 in the [proposal](slides/project-proposal.pdf).
 
-## The experiment
+## The experiment: what do the extra images teach?
 
-| Variant | Training input | What it learns |
+| Variant | What goes into training | What it teaches |
 | :-- | :-- | :-- |
-| **A · Real only** | Real before/after pairs | Report-based X20 |
-| **B · Appearance edits** | Real pairs + background and lighting edits | The original X20, only when the edit preserves the vehicle geometry |
-| **C · Intermediate states** | Real pairs + screened intermediate crush images | X20 from real pairs and relative order from generated states |
+| **A / Real only** | Original before-and-after pairs | The report's X20 value in mm |
+| **B / Change the scene** | Real pairs + lighting and background edits | The same X20, if the edit leaves the vehicle geometry intact |
+| **C / Change the crush** | Real pairs + screened intermediate crush states | Millimetres from real pairs; **which state is more crushed** from generated images |
 
-The planned comparison uses the same DINOv2 backbone and the same held-out real test set. We will compare mean absolute error (**MAE**, in mm) against the training-set median and report how much C changes the error relative to A and B.
+A generated state can be more crushed than another without us knowing the difference in millimetres. We use the **order**, not invented measurements. The planned comparison keeps the same DINOv2 backbone across A/B/C and checks mean absolute error on the same real vehicles. A fixed guess based on the training-set median is the sanity check.
 
-## Data at a glance
+## The data
 
 | Development | Locked primary test | Supplementary evaluation | Total |
-| --: | --: | --: | --: |
-| 125 pairs | 30 pairs | 16 pairs | **171 pairs** |
+| :--: | :--: | :--: | :--: |
+| **125** pairs | **30** pairs | **16** pairs | **171** pairs |
 
-The pairs come from [NHTSA Vehicle Crash Test Database reports](https://www.nhtsa.gov/research-data/databases-and-software). Development and the locked test do not share vehicle model families. Raw images and locked test labels are not distributed in this repository.
+Measurements come from [NHTSA crash-test reports](https://www.nhtsa.gov/research-data/databases-and-software). Development and the locked primary test share no vehicle model families. Raw data and locked test labels stay out of this public repository.
 
-## Current status
+## Where we are now
 
-The proposal and preliminary feasibility work are complete. The controlled A/B/C experiment and final results are **not** complete. The current scope is controlled crash tests, not field or forensic deployment.
+- [x] Curated the report-labelled pairs and defined the held-out test.
+- [x] Completed the preliminary feasibility pilots and project proposal.
+- [ ] Run a small diffusion pilot and check whether the generated states can be ordered by bumper movement.
+- [ ] Train A/B/C and compare them on the locked real test.
 
-## Team
+**Scope:** Controlled crash tests. The final experiment has not yet run, and this is not a validated forensic tool.
 
-**Nathan · Or · Leonid**
+---
+
+**Nathan, Or & Leonid** | Generative AI course project at HIT
