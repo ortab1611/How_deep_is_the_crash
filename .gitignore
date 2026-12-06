@@ -1,0 +1,30 @@
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Local data and model artifacts
+/data/*
+!/data/README.md
+datasets/
+checkpoints/
+outputs/
+runs/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Local OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
