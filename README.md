@@ -12,7 +12,8 @@
 <p align="center">
   <a href="slides/project-proposal.pdf"><strong>Proposal PDF</strong></a> |
   <a href="docs/experiment-plan.md">Experiment plan</a> |
-  <a href="data/README.md">Data notes</a>
+  <a href="data/README.md">Data notes</a> |
+  <a href="notebooks/README.md">Pilot notebooks</a>
 </p>
 
 ## From a photo pair to millimetres
@@ -42,7 +43,7 @@ Measurements come from [NHTSA crash-test reports](https://www.nhtsa.gov/research
 ## Where we are now
 
 - [x] Curated the report-labelled pairs and defined the held-out test.
-- [x] Completed the preliminary feasibility pilots and project proposal.
+- [x] Completed the preliminary feasibility pilots and project proposal ([pilot notebooks](notebooks/README.md)).
 - [ ] Run a small diffusion pilot and check whether the generated states can be ordered by bumper movement.
 - [ ] Train A/B/C and compare them on the locked real test.
 
