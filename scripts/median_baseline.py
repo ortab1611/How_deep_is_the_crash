@@ -1,7 +1,7 @@
 """Median baseline for X20 on the midterm split.
 
 Predicts the median X20 of the training pairs for every validation pair and
-reports the mean absolute error in mm. This is the number any model has to beat.
+reports the mean absolute error and the RMSE in mm. This is the number any model has to beat.
 
 The data file is not in this repository. Pass the path to the manifest CSV,
 which needs the columns x20_mm and midterm_split (train / validation).
@@ -50,11 +50,13 @@ def main(path: str) -> None:
 
     median = statistics.median(train)
     mae = sum(abs(x - median) for x in val) / len(val)
+    rmse = math.sqrt(sum((x - median) ** 2 for x in val) / len(val))
 
     print(f"train pairs:      {len(train)}")
     print(f"validation pairs: {len(val)}")
     print(f"train median X20: {median:.1f} mm")
     print(f"validation MAE:   {mae:.1f} mm")
+    print(f"validation RMSE:  {rmse:.1f} mm")
 
 
 if __name__ == "__main__":
