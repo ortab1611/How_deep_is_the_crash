@@ -28,9 +28,9 @@ Put two side-view photos of the **same vehicle** side by side: one before a cont
 | :-- | :-- | :-- |
 | **A / Real only** | Original before-and-after pairs | The report's X20 value in mm |
 | **B / Change the scene** | Real pairs + lighting and background edits | The same X20, if the edit leaves the vehicle geometry intact |
-| **C / Change the crush** | Real pairs + screened intermediate crush states | Millimetres from real pairs; **which state is more crushed** from generated images |
+| **C / Change the crush** | Real pairs + intermediate crush states, in two versions: **C-warp** (geometric shortening only) and **C-GenAI** (the same shortening, with the damage repainted by diffusion) | Millimetres from real pairs; **which state is more crushed** from generated images |
 
-A generated state can be more crushed than another without us knowing the difference in millimetres. We use the **order**, not invented measurements. The planned comparison keeps the same DINOv2 backbone across A/B/C and checks mean absolute error on the same real vehicles. A fixed guess based on the training-set median is the sanity check.
+A generated state can be more crushed than another without us knowing the difference in millimetres. We use the **order**, not invented measurements. The core question is whether the GenAI version of C helps more than the warp-only version: both have the same shape and the same order, so any difference comes from the generated damage. The planned comparison keeps the same DINOv2 backbone across all four variants and checks mean absolute error on the same real vehicles. A fixed guess based on the training-set median is the sanity check.
 
 ## The data
 
@@ -44,8 +44,12 @@ Measurements come from [NHTSA crash-test reports](https://www.nhtsa.gov/research
 
 - [x] Curated the report-labelled pairs and defined the held-out test.
 - [x] Completed the preliminary feasibility pilots and project proposal ([pilot notebooks](notebooks/README.md)).
-- [ ] Run a small diffusion pilot and check whether the generated states can be ordered by bumper movement.
-- [ ] Train A/B/C and compare them on the locked real test.
+- [x] Explored the development data ([EDA notebook](notebooks/eda_analysis.ipynb)).
+- [x] Median baseline: MAE 143.2 mm on the 25 validation pairs; 132.1 ± 33.0 mm over 5 family-grouped folds ([scripts](scripts/)).
+- [x] Generation pilot on 2 training vehicles: warp to the barrier, then diffusion repaints the front ([notebook 05](notebooks/05_genai_intermediates_pilot.ipynb)). Earlier methods that failed are listed in the [notebook table](notebooks/README.md).
+- [ ] Frozen-feature baselines (ResNet-18, DINOv2) on the same splits.
+- [ ] Generation on more training vehicles, with a check that the diffusion step adds damage rather than copying colour or lighting.
+- [ ] Train A, B, C-warp and C-GenAI and compare them on development folds, then once on the locked real test.
 
 **Scope:** Controlled crash tests. The final experiment has not yet run, and this is not a validated forensic tool.
 
