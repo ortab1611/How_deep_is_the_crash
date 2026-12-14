@@ -13,7 +13,7 @@ This document describes planned work, not final results.
 
 - [x] Curate report-labelled pairs and define the locked split.
 - [x] Complete preliminary feasibility pilots and proposal slides.
-- [x] Explore the development data and set the median baseline (MAE 143.2 mm on validation; 132.1 ± 33.0 mm over 5 folds).
+- [x] Explore the development data and set the median baseline (MAE 143.2 mm on validation; 136.9 ± 28.3 mm over 5 folds).
 - [x] Run a generation pilot on 2 training vehicles (warp to barrier + diffusion repaint).
 - [ ] Frozen-feature baselines (ResNet-18, DINOv2).
 - [ ] Generate intermediate states for the training vehicles, with a control for colour or lighting copying.

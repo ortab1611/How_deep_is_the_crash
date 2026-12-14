@@ -45,7 +45,7 @@ Measurements come from [NHTSA crash-test reports](https://www.nhtsa.gov/research
 - [x] Curated the report-labelled pairs and defined the held-out test.
 - [x] Completed the preliminary feasibility pilots and project proposal ([pilot notebooks](notebooks/README.md)).
 - [x] Explored the development data ([EDA notebook](notebooks/eda_analysis.ipynb)).
-- [x] Median baseline: MAE 143.2 mm on the 25 validation pairs; 132.1 ± 33.0 mm over 5 family-grouped folds ([scripts](scripts/)).
+- [x] Median baseline: MAE 143.2 mm on the 25 validation pairs; 136.9 ± 28.3 mm over 5 family-grouped folds ([scripts](scripts/)).
 - [x] Generation pilot on 2 training vehicles: warp to the barrier, then diffusion repaints the front ([notebook 05](notebooks/05_genai_intermediates_pilot.ipynb)). Earlier methods that failed are listed in the [notebook table](notebooks/README.md).
 - [x] Generation on 17 training vehicles with automatic warp settings and a visual check (13 accepted), plus a copying check ([notebook 06](notebooks/06_genai_17_cars_copy_check.ipynb)). The GenAI images are closer to the real after photo than the warp alone for 12 of 13 vehicles. The gap holds in greyscale, so the model is adding damage rather than copying colour. One seed; the generated damage is still milder than the real one.
 - [ ] Frozen-feature baselines (ResNet-18, DINOv2) on the same splits.
