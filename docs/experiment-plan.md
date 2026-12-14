@@ -15,7 +15,7 @@ This document describes planned work, not final results.
 - [x] Complete preliminary feasibility pilots and proposal slides.
 - [x] Explore the development data and set the median baseline (MAE 143.2 mm on validation; 136.9 ± 28.3 mm over 5 folds).
 - [x] Run a generation pilot on 2 training vehicles (warp to barrier + diffusion repaint).
-- [ ] Frozen-feature baselines (ResNet-18, DINOv2).
+- [x] Frozen-feature baselines (ResNet-18, DINOv2): MAE 98.2 ± 9.6 and 103.3 ± 10.6 mm over 5 folds ([results](../results/baselines.md)).
 - [ ] Generate intermediate states for the training vehicles, with a control for colour or lighting copying.
 - [ ] Train and compare A, B, C-warp and C-GenAI on development data.
 - [ ] Evaluate once the protocol is locked and document the results.

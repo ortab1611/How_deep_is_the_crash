@@ -48,7 +48,7 @@ Measurements come from [NHTSA crash-test reports](https://www.nhtsa.gov/research
 - [x] Median baseline: MAE 143.2 mm on the 25 validation pairs; 136.9 ± 28.3 mm over 5 family-grouped folds ([scripts](scripts/)).
 - [x] Generation pilot on 2 training vehicles: warp to the barrier, then diffusion repaints the front ([notebook 05](notebooks/05_genai_intermediates_pilot.ipynb)). Earlier methods that failed are listed in the [notebook table](notebooks/README.md).
 - [x] Generation on 17 training vehicles with automatic warp settings and a visual check (13 accepted), plus a copying check ([notebook 06](notebooks/06_genai_17_cars_copy_check.ipynb)). The GenAI images are closer to the real after photo than the warp alone for 12 of 13 vehicles. The gap holds in greyscale, so the model is adding damage rather than copying colour. One seed; the generated damage is still milder than the real one.
-- [ ] Frozen-feature baselines (ResNet-18, DINOv2) on the same splits.
+- [x] Frozen-feature baselines with a ridge head, same splits ([results](results/baselines.md)): DINOv2-small MAE 106.2 mm on validation and 98.2 ± 9.6 mm over 5 folds; ResNet-18 120.4 mm and 103.3 ± 10.6 mm. Both beat the median; the gap between them is within the fold-to-fold spread.
 - [ ] Generate intermediate states for all training vehicles, with a larger redraw zone for the hood.
 - [ ] Train A, B, C-warp and C-GenAI and compare them on development folds, then once on the locked real test.
 
