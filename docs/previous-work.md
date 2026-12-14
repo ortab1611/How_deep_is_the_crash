@@ -14,7 +14,7 @@
 - **Baselines:** Median of training labels (no image), ResNet-18 regression, and DINOv2 (Transformer) regression. No synthetic data is used in the baseline experiments. A geometric baseline from marked points was dropped: the bumper corner was not clearly visible in any of 20 surveyed training pairs, and alignment was limited to about ±30 pixels by viewpoint changes.
 - **Dataset:** NHTSA crash-test database with paired pre-crash and post-crash side-view images and measured X20 values.
 - **Evaluation metrics:** MAE (primary) and RMSE (secondary), both measured in millimetres.
-- **Main experiment:** Compare three DINOv2 regression variants on the same held-out real crash tests: A (real only), B (real + background and lighting edits, same X20), and C (real + intermediate crush images used only for order). C is split into C-warp (geometric warp only) and C-GenAI (warp + diffusion), so the comparison isolates the contribution of GenAI.
+- **Main experiment:** Compare four DINOv2 regression variants on the same held-out real crash tests: A (real only), B (real + background and lighting edits, same X20), and C (real + intermediate crush images used only for order). C is split into C-warp (geometric warp only) and C-GenAI (warp + diffusion), so the comparison isolates the contribution of GenAI.
 
 ## 3. Research Gap and Proposed Novelty
 
