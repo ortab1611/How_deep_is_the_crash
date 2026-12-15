@@ -5,8 +5,12 @@
 | Title and Year | Research Task | Models or Methods | Datasets | Evaluation Metrics | Main Results | Limitations | Relationship to Our Project |
 |---|---|---|---|---|---|---|---|
 | **Rucoba et al. (2008)** – A Three-Dimensional Crush Measurement Methodology Using Two-Dimensional Photographs | Measure vehicle crush from 2D photographs. | Photogrammetry and 3D wireframe reconstruction. | Post-crash vehicle photographs. | Measurement accuracy and reliability. | Presented a methodology for measuring 3D vehicle crush from ordinary 2D photographs using geometric reconstruction. | Relies on geometric reconstruction rather than deep learning. | Motivated our first attempt to measure X20 geometrically; we dropped it because the bumper corner could not be clearly identified in any of 20 surveyed pairs. |
-| **Hasija et al. (2025)** – A Hybrid Deep Learning Model for Predicting Delta-V from Real World Crash Images | Predict Delta-V from frontal crash images. | EfficientNetB5, vehicle metadata and regression. | 9,281 crash cases from CISS, NASS-CDS and CIREN. | RMSE, R² and prediction bias. | RMSE of 7.5 km/h versus 8.3 km/h for WinSMASH on 126 EDR test cases. | Requires additional vehicle data and does not directly estimate X20. | Supports deep learning and regression for predicting physical crash parameters. |
-| **Strietzel et al. (2024)** – AI Scratching Your Car: Using Diffusion Models for Training Data Generation in Automotive Damage Detection | Address data scarcity in vehicle damage segmentation. | Stable Diffusion 2.1, ControlNet and U-Net. | 17,467 labelled real images and 10,000 synthetic images in the specific10k dataset. | F-score and IoU. | Approximately 25% relative IoU improvement for the deformation class on out-of-domain data using filtered synthetic augmentation. | Synthetic-to-real domain gap; no physical crush measurement in millimetres. | Supports controlled synthetic image generation to improve model generalisation. |
+| **Woolley et al. (1991)** – Determination of Vehicle Crush from Two Photographs and the Use of 3D Displacement Vectors in Accident Reconstruction | Measure 3D vehicle crush from ordinary (non-stereo) photographs. | Single-camera photogrammetry on two or more photos, with an undamaged exemplar vehicle as reference; crush shown as 3D displacement vectors. | Photographs of crashed vehicles (for example police photos) and exemplar vehicles. | Agreement with crush measured directly on the vehicle. | The method was useful for measuring three-dimensional crush when checked against actual measured crush. | Needs an exemplar vehicle and manual point matching; full text is paywalled (SAE), so details were checked from the abstract only. | Closest classic idea to ours: crush from two photos. We learn it from before/after pairs instead of matching points by hand. |
+| **Hasija et al. (2025)** – A Hybrid Deep Learning Model for Predicting Delta-V from Real World Crash Images | Predict Delta-V from frontal crash images. | EfficientNetB5, vehicle metadata and regression. | 9,281 crash cases from CISS, NASS-CDS and CIREN. | RMSE, R² and prediction bias. | RMSE of 7.5 km/h versus 8.3 km/h for WinSMASH on 126 test cases with a measured EDR Delta-V. (The 6.38 km/h figure covers all 496 test cases, where some targets are model-estimated, so it is not the comparison to cite.) | Requires additional vehicle data and does not directly estimate X20. | Supports deep learning and regression for predicting physical crash parameters. |
+| **Silver et al. (2022)** – Estimating Automobile Crash Characteristics from Images using Deep Learning | Predict Delta-V and the location of collision from vehicle images. | CNNs developed on images from crash simulation software, then a multi-task CNN for real collisions. | 108 simulated collision images; 310 real-world collision images. | MAE and MAPE for Delta-V; accuracy for location of collision. | MAE 3.41 km/h on simulated collisions (k-fold); MAE 4.19 km/h (MAPE 16.2%) on 310 real-world images, and 92% accuracy for location of collision. | Predicts Delta-V, not crush depth in millimetres; small real dataset. | Shows that simulated images can help a regression model on real crash photos, which is close to our synthetic-data question. |
+| **Strietzel et al. (2024)** – AI Scratching Your Car: Using Diffusion Models for Training Data Generation in Automotive Damage Detection | Address data scarcity in vehicle damage segmentation. | Stable Diffusion 2.1, ControlNet and U-Net. | 17,467 labelled real images and 10,000 synthetic images in the specific10k dataset. | F-score and IoU. | About 25% relative IoU gain for the deformation class on out-of-domain data (250 images), using filtered synthetic augmentation (page 214 and Figure 2). | Synthetic-to-real domain gap; no physical crush measurement in millimetres. | Supports controlled synthetic image generation to improve model generalisation. |
+
+Also related: **CrashCar101** (Parslov et al., WACV 2024) renders 101,050 synthetic images of procedurally damaged 3D car models with part and damage labels; adding them to real data improved part segmentation on real photos. It labels damage regions and does not measure crush depth [6].
 
 ## 2. Conclusions and Project Decisions
 
@@ -47,3 +51,19 @@ Full paper:
 https://publikationen.bibliothek.kit.edu/1000179067/157076139
 
 Relevant results: Figure 2, page 213, and Generalizability, page 214.
+
+**[4] Woolley et al. (1991).**
+
+Determination of Vehicle Crush from Two Photographs and the Use of 3D Displacement Vectors in Accident Reconstruction. SAE Technical Paper 910118.
+
+https://saemobilus.sae.org/papers/determination-vehicle-crush-two-photographs-use-3d-displacement-vectors-accident-reconstruction-910118
+
+**[5] Silver et al. (2022).**
+
+Estimating Automobile Crash Characteristics from Images using Deep Learning. The International FLAIRS Conference Proceedings, vol. 35.
+
+**[6] Parslov et al. (2024).**
+
+CrashCar101: Procedural Generation for Damage Assessment. WACV 2024.
+
+https://openaccess.thecvf.com/content/WACV2024/papers/Parslov_CrashCar101_Procedural_Generation_for_Damage_Assessment_WACV_2024_paper.pdf
