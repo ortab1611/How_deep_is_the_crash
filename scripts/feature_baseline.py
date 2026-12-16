@@ -19,6 +19,10 @@ to 0.1 mm) and one plot. All of it is private: never commit it.
 
     python scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs
 
+Add --pair after_only to describe a pair by the after photo alone. It answers
+one question: does the before photo help? The evaluation is the same, the
+cached features are reused, and the output files get the suffix _after_only.
+
 Needs torch, torchvision, transformers, scikit-learn, numpy, pandas, pillow
 and matplotlib.
 """
@@ -118,7 +122,7 @@ def encode(model_name: str, paths: list) -> np.ndarray:
     return np.concatenate(out)
 
 
-def pair_features(model_name: str, df: pd.DataFrame, out: Path) -> np.ndarray:
+def pair_features(model_name: str, df: pd.DataFrame, out: Path, pair: str = "full") -> np.ndarray:
     cache = out / f"features_{model_name}.npz"
     ids = df["id"].to_numpy(dtype=str)
     if cache.exists():
@@ -130,6 +134,8 @@ def pair_features(model_name: str, df: pd.DataFrame, out: Path) -> np.ndarray:
         before = encode(model_name, list(df["relative_before_path"]))
         after = encode(model_name, list(df["relative_after_path"]))
         np.savez(cache, id=ids, before=before, after=after)
+    if pair == "after_only":
+        return after.astype(np.float64)
     return np.concatenate([before, after, after - before], axis=1).astype(np.float64)
 
 
@@ -200,6 +206,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Frozen-feature baselines for X20 (see the top of this file).")
     ap.add_argument("csv", type=Path)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument(
+        "--pair",
+        choices=("full", "after_only"),
+        default="full",
+        help="pair features: full = [before, after, after - before] (default), after_only = the after photo alone",
+    )
     args = ap.parse_args()
 
     out = args.out.resolve()
@@ -219,7 +231,7 @@ def main() -> None:
     results = {}
     for name in MODELS:
         try:
-            x = None if name == "median" else pair_features(name, df, out)
+            x = None if name == "median" else pair_features(name, df, out, args.pair)
         except ValueError as e:
             sys.exit(str(e))
         results[name] = evaluate(x, df)
@@ -228,6 +240,7 @@ def main() -> None:
             if got != EXPECTED_MEDIAN:
                 sys.exit(f"Median check failed: got {got}, expected {EXPECTED_MEDIAN}. The data or the folds are different.")
 
+    print(f"pair features: {args.pair}")
     print("model        | holdout MAE | holdout RMSE | 5-fold MAE     | 5-fold RMSE")
     for name in MODELS:
         r = results[name]
@@ -242,17 +255,19 @@ def main() -> None:
     for name in MODELS[1:]:
         print(f"{name}: alpha chosen in the holdout fit = {results[name]['alpha']:g}")
 
+    suffix = "" if args.pair == "full" else f"_{args.pair}"
+    names = [f"val_predictions{suffix}.csv", f"cv_predictions{suffix}.csv", f"pred_vs_true{suffix}.png"]
     val = df[df["split"] == "validation"]
     pd.concat(
         pd.DataFrame({"id": val["id"], "vehicle": val["vehicle"], "model": m, "prediction": results[m]["holdout_pred"].round(1)})
         for m in MODELS
-    ).to_csv(out / "val_predictions.csv", index=False)
+    ).to_csv(out / names[0], index=False)
     pd.concat(
         pd.DataFrame({"id": df["id"], "fold": df["fold"], "model": m, "prediction": results[m]["cv_pred"].round(1)})
         for m in MODELS
-    ).to_csv(out / "cv_predictions.csv", index=False)
-    plot(df, results, out / "pred_vs_true.png")
-    print(f"written to {out}: val_predictions.csv, cv_predictions.csv, pred_vs_true.png")
+    ).to_csv(out / names[1], index=False)
+    plot(df, results, out / names[2])
+    print(f"written to {out}: " + ", ".join(names))
 
 
 if __name__ == "__main__":
