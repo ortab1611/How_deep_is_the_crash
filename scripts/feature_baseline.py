@@ -20,8 +20,10 @@ to 0.1 mm) and one plot. All of it is private: never commit it.
     python scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs
 
 Add --pair after_only to describe a pair by the after photo alone. It answers
-one question: does the before photo help? The evaluation is the same, the
-cached features are reused, and the output files get the suffix _after_only.
+one question: does the before photo help? --pair before_only uses the undamaged
+before photo alone: if it scores close to the full pair, the model recognises
+the car, not the crush. The evaluation is the same, the cached features are
+reused, and the output files get the suffix _after_only or _before_only.
 
 Needs torch, torchvision, transformers, scikit-learn, numpy, pandas, pillow
 and matplotlib.
@@ -136,6 +138,8 @@ def pair_features(model_name: str, df: pd.DataFrame, out: Path, pair: str = "ful
         np.savez(cache, id=ids, before=before, after=after)
     if pair == "after_only":
         return after.astype(np.float64)
+    if pair == "before_only":
+        return before.astype(np.float64)
     return np.concatenate([before, after, after - before], axis=1).astype(np.float64)
 
 
@@ -208,9 +212,10 @@ def main() -> None:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument(
         "--pair",
-        choices=("full", "after_only"),
+        choices=("full", "after_only", "before_only"),
         default="full",
-        help="pair features: full = [before, after, after - before] (default), after_only = the after photo alone",
+        help="pair features: full = [before, after, after - before] (default), "
+        "after_only = the after photo alone, before_only = the before photo alone",
     )
     args = ap.parse_args()
 
