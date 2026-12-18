@@ -31,4 +31,36 @@ Alpha in the holdout fit with the after photo alone: 1000 for ResNet-18, about 3
 
 What the numbers say: over the folds the two versions differ by 2 to 4 mm, which is smaller than the fold-to-fold spread. On the holdout the change is +7.1 mm for ResNet-18 and −9.0 mm for DINOv2-small, in opposite directions, on 25 pairs. So adding the before photo gave no measurable gain in this setup. This is one run on 125 pairs with frozen features and a linear head; it does not show that the before photo is useless, only that these baselines gain nothing from it.
 
+## Can the model guess X20 from the before photo alone?
+
+Run on 17.12.2026 with the same command plus `--pair before_only`. The pair is then described by the before photo alone, which shows the car before the test, with no damage. If this comes close to the full pair, the model can reach its accuracy without seeing the crush.
+
+| Model | Pair features | Holdout MAE | Holdout RMSE | 5-fold MAE | 5-fold RMSE |
+| :-- | :-- | --: | --: | --: | --: |
+| ResNet-18, frozen | before, after, difference | 120.4 | 176.4 | 103.3 ± 10.6 | 136.9 ± 22.4 |
+| ResNet-18, frozen | before only | 110.6 | 172.9 | 98.6 ± 13.5 | 131.3 ± 27.5 |
+| DINOv2-small, frozen | before, after, difference | 106.2 | 173.1 | 98.2 ± 9.6 | 127.5 ± 27.1 |
+| DINOv2-small, frozen | before only | 107.9 | 161.3 | 93.5 ± 12.7 | 120.3 ± 30.0 |
+
+Alpha in the holdout fit with the before photo alone: 1000 for ResNet-18, about 316 for DINOv2-small.
+
+### Paired comparison, vehicle by vehicle
+
+Run with:
+
+    python scripts/paired_comparison.py path/to/midterm_data.csv --out path/to/private_outputs
+
+For each of the 125 development pairs it takes the out-of-fold prediction of the 5 fixed folds and compares the absolute error of each version with that of the full pair. The 95% interval of the mean difference resamples the 103 model families, 10,000 times, seed 0.
+
+| Model | Version | MAE (125 pairs) | Minus full, mean | 95% interval | Vehicles worse / better than full |
+| :-- | :-- | --: | --: | :-: | :-: |
+| ResNet-18 | after only | 99.2 | −4.1 | −9.0 to +1.0 | 55 / 70 |
+| ResNet-18 | before only | 98.6 | −4.8 | −10.1 to +0.5 | 58 / 67 |
+| DINOv2-small | after only | 96.3 | −1.9 | −7.5 to +3.6 | 61 / 64 |
+| DINOv2-small | before only | 93.5 | −4.7 | −9.8 to +0.2 | 54 / 71 |
+
+(Negative = the version has a smaller error than the full pair. Differences are computed from unrounded errors, so they can differ by 0.1 from the rounded MAE values.)
+
+What the numbers say: with both networks, a model that sees only the before photo is not measurably worse than the full pair. Every interval contains zero, so no version is shown to be better or worse than the full pair. The upper ends for before only (+0.5 mm for ResNet-18, +0.2 mm for DINOv2-small) show that the full pair is at most about half a millimetre ahead. So these baselines give no evidence that they use the damage, or they cannot use it with this head: their gain over the median (a point comparison, about 38 to 43 mm over the folds, not tested with an interval) is reached from the before photo alone. We did not test what in the before photo carries it: it could be the car itself, or cues of the photo such as the background, camera, viewpoint or test series. This is one run on 125 pairs with frozen features and a linear head.
+
 Per-vehicle predictions and the plot are private and are not in this repository.
