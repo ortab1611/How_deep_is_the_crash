@@ -1,0 +1,14 @@
+# Notebooks after the midterm
+
+Pilots for the direction we are considering after the midterm feedback: put a crash-test car into a street scene without changing its damage. The direction is not final. Notebooks 01 to 07 are in [`midterm/notebooks/`](../midterm/notebooks/README.md).
+
+Both pilots use one training car (2018 Chevrolet Equinox, NHTSA test 10149) and its front-corner photo after the crash. The original car pixels are pasted back in every result. Nothing was trained.
+
+| Notebook | What it tries | Result, judged by eye |
+| :-- | :-- | :-- |
+| [08_street_scene_one_car](08_street_scene_one_car.ipynb) | Cut the car out (Mask R-CNN + SAM), then paste it on a real road photo, or let SDXL inpainting paint the scene or a strip around the car | The cut-out is clean. Plain pasting looks like a sticker. SDXL scenes look convincing, but in 3 of 3 it painted extra crumpled metal behind and beside the hood. The strip version leaves a grey halo |
+| [09_street_scene_no_added_damage](09_street_scene_no_added_damage.ipynb) | Way 1: a diffusion model trained not to extend the object ([Eshratifar et al., 2024](https://arxiv.org/abs/2404.10157)). Way 2: SDXL repaints an empty road, then the car is pasted with a shadow drawn by code | No added metal in 6 of 6 pictures of way 1 and 3 of 3 of way 2. Way 1 gives more varied scenes; its rain looks exaggerated. Way 2 stays close to the source photo, and its night is not dark |
+
+**Known limits.** One car, one angle, judged by eye. The automatic check in notebook 09 found 1.5% and 3.0% added area in two of the SDXL pictures but only 0.1% in the third, where the added metal is easy to see. It cannot replace looking. The laboratory stickers and tape are still on the car.
+
+Both notebooks run on Kaggle with a T4 GPU and Internet on. They download the photos themselves and are stored here without outputs.
