@@ -38,8 +38,9 @@ The last row matters most. A model that never saw the damage did about as well a
 | [`data/`](data/README.md) | Where the data comes from, how to rebuild it, and the fixed folds |
 | [`docs/`](docs/previous-work.md) | Previous work |
 | [`slides/`](slides/README.md) | Proposal and midterm decks |
+| [`notebooks/`](notebooks/README.md) | Pilots after the midterm |
 
-Code, notebooks and results of the next stage will go in `scripts/`, `notebooks/` and `results/` at the top level.
+Code and results of the next stage will go in `scripts/` and `results/` at the top level.
 
 ## Setup
 
