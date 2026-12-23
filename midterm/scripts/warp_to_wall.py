@@ -1,7 +1,7 @@
 """Shape of an intermediate crush level: the front stays at the wall, the car gets shorter.
 
 This is the geometric "skeleton" of the GenAI intermediates (see
-notebooks/05_genai_intermediates_pilot.ipynb). For every image row, pixels
+midterm/notebooks/05_genai_intermediates_pilot.ipynb). For every image row, pixels
 between the front tip and that row's hinge are squeezed toward the wall, and
 everything right of the hinge slides left by `shift` pixels. No hole opens next
 to the car, as in the real AFTER photos, where the front is still at the wall.

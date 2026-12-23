@@ -12,7 +12,7 @@ pairs are used; the locked test pairs are not in the input.
 
 The output has only id, family and fold, no labels, so it is committed.
 
-    python scripts/make_folds.py path/to/midterm_data.csv data/folds_5.csv
+    python midterm/scripts/make_folds.py path/to/midterm_data.csv data/folds_5.csv
 """
 
 import csv

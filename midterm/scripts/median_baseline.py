@@ -7,7 +7,7 @@ The data file is not in this repository. Pass the path to the manifest CSV,
 which needs the columns x20_mm and midterm_split (train / validation).
 The split column may also be named split_midterm.
 
-    python scripts/median_baseline.py path/to/midterm_data.csv
+    python midterm/scripts/median_baseline.py path/to/midterm_data.csv
 """
 
 import csv

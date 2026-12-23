@@ -1,0 +1,11 @@
+# Python 3.10 or newer. Covers midterm/scripts and the two analysis notebooks.
+# The generation notebooks (01-07) install their own extra packages on Colab or Kaggle.
+numpy
+pandas
+pillow
+matplotlib
+opencv-python
+scikit-learn
+torch
+torchvision
+transformers
