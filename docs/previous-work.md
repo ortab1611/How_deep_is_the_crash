@@ -1,5 +1,7 @@
 # Previous Work – Literature Review
 
+> Written for the [midterm stage](../midterm/README.md). It will be extended when the new research question is settled.
+
 ## 1. Research Comparison Table
 
 | Title and Year | Research Task | Models or Methods | Datasets | Evaluation Metrics | Main Results | Limitations | Relationship to Our Project |

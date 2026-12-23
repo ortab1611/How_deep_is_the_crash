@@ -17,7 +17,7 @@ relative to its folder) and an output folder OUTSIDE the repository. The
 output folder gets the cached features, the per-vehicle predictions (rounded
 to 0.1 mm) and one plot. All of it is private: never commit it.
 
-    python scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs
+    python midterm/scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs
 
 Add --pair after_only to describe a pair by the after photo alone. It answers
 one question: does the before photo help? --pair before_only uses the undamaged
@@ -38,7 +38,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parent.parent
+REPO = Path(__file__).resolve().parents[2]
 FOLDS_FILE = REPO / "data" / "folds_5.csv"
 SPLIT_COLUMNS = ("midterm_split", "split_midterm")
 MODELS = ("median", "resnet18", "dinov2_small")

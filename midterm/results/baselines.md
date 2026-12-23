@@ -2,7 +2,7 @@
 
 Run on 14.12.2026 with:
 
-    python scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs
+    python midterm/scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs
 
 All numbers are in mm, on the 125 development pairs. Holdout = fit on the 100 training pairs, predict the 25 validation pairs. 5 folds = the fixed family-grouped folds in `data/folds_5.csv`, mean ± sample standard deviation over the folds.
 
@@ -48,7 +48,7 @@ Alpha in the holdout fit with the before photo alone: 1000 for ResNet-18, about 
 
 Run with:
 
-    python scripts/paired_comparison.py path/to/midterm_data.csv --out path/to/private_outputs
+    python midterm/scripts/paired_comparison.py path/to/midterm_data.csv --out path/to/private_outputs
 
 For each of the 125 development pairs it takes the out-of-fold prediction of the 5 fixed folds and compares the absolute error of each version with that of the full pair. The 95% interval of the mean difference resamples the 103 model families, 10,000 times, seed 0.
 

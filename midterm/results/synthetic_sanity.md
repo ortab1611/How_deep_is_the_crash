@@ -2,9 +2,9 @@
 
 Run on 15.12.2026 with:
 
-    python scripts/synthetic_sanity_check.py path/to/midterm_data.csv --images path/to/g07_images --out path/to/private_outputs
+    python midterm/scripts/synthetic_sanity_check.py path/to/midterm_data.csv --images path/to/g07_images --out path/to/private_outputs
 
-Question: does the existing frozen DINOv2-small + ridge baseline (`scripts/feature_baseline.py`) react to the synthetic intermediates the way a crush should? Its X20 prediction should rise with the crush level t, and we ask whether it rises more for the GenAI images than for the warp-only images.
+Question: does the existing frozen DINOv2-small + ridge baseline (`midterm/scripts/feature_baseline.py`) react to the synthetic intermediates the way a crush should? Its X20 prediction should rise with the crush level t, and we ask whether it rises more for the GenAI images than for the warp-only images.
 
 Settings: 17 training vehicles, each with warp-only and warp + GenAI images at t = 0.25, 0.5, 0.75 and 1 (the synthetic intermediates described in the README). For each vehicle the head is fitted on the real pairs of the folds that exclude it (`data/folds_5.csv`), so the model never saw the vehicle and nothing synthetic is trained on. A synthetic image S is scored as the pair [before, S, S − before]; t = 0 is the real before photo in the place of S.
 

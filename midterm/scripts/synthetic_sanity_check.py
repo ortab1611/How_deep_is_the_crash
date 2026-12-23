@@ -6,7 +6,7 @@ to the model, its X20 prediction should rise with t. The question is whether it
 rises, and whether it rises more for the GenAI images than for the warp-only ones.
 
 Nothing is trained on synthetic images. For each vehicle the ridge head of
-scripts/feature_baseline.py is fitted on the REAL pairs of the other folds
+midterm/scripts/feature_baseline.py is fitted on the REAL pairs of the other folds
 (data/folds_5.csv), so the model never saw that vehicle. A synthetic image S of
 vehicle i is scored as the pair [before_i, S, S - before_i]. t = 0 is the real
 before photo in the place of S, and the real after photo is scored for reference.
@@ -19,7 +19,7 @@ The data is not in this repository. --out must be the private output folder of
 feature_baseline.py (it holds the cached real features) and gets
 synthetic_sanity.csv with per-vehicle values. It is private: never commit it.
 
-    python scripts/synthetic_sanity_check.py path/to/midterm_data.csv --images path/to/g07_images --out path/to/private_outputs
+    python midterm/scripts/synthetic_sanity_check.py path/to/midterm_data.csv --images path/to/g07_images --out path/to/private_outputs
 """
 
 import argparse

@@ -31,9 +31,9 @@ Thumbs.db
 .idea/
 
 # Never commit vehicle photos or generated images from experiments
-notebooks/**/*.png
-notebooks/**/*.jpg
-notebooks/**/*.jpeg
-results/**/*.png
-results/**/*.jpg
-results/**/*.jpeg
+**/notebooks/**/*.png
+**/notebooks/**/*.jpg
+**/notebooks/**/*.jpeg
+**/results/**/*.png
+**/results/**/*.jpg
+**/results/**/*.jpeg
