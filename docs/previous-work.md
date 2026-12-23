@@ -11,8 +11,13 @@
 | **Hasija et al. (2025)** – A Hybrid Deep Learning Model for Predicting Delta-V from Real World Crash Images | Predict Delta-V from frontal crash images. | EfficientNetB5, vehicle metadata and regression. | 9,281 crash cases from CISS, NASS-CDS and CIREN. | RMSE, R² and prediction bias. | RMSE of 7.5 km/h versus 8.3 km/h for WinSMASH on 126 test cases with a measured EDR Delta-V. (The 6.38 km/h figure covers all 496 test cases, where some targets are model-estimated, so it is not the comparison to cite.) | Requires additional vehicle data and does not directly estimate X20. | Supports deep learning and regression for predicting physical crash parameters. |
 | **Silver et al. (2022)** – Estimating Automobile Crash Characteristics from Images using Deep Learning | Predict Delta-V and the location of collision from vehicle images. | CNNs developed on images from crash simulation software, then a multi-task CNN for real collisions. | 108 simulated collision images; 310 real-world collision images. | MAE and MAPE for Delta-V; accuracy for location of collision. | MAE 3.41 km/h on simulated collisions (k-fold); MAE 4.19 km/h (MAPE 16.2%) on 310 real-world images, and 92% accuracy for location of collision. | Predicts Delta-V, not crush depth in millimetres; small real dataset. | Shows that simulated images can help a regression model on real crash photos, which is close to our synthetic-data question. |
 | **Strietzel et al. (2024)** – AI Scratching Your Car: Using Diffusion Models for Training Data Generation in Automotive Damage Detection | Address data scarcity in vehicle damage segmentation. | Stable Diffusion 2.1, ControlNet and U-Net. | 17,467 labelled real images and 10,000 synthetic images in the specific10k dataset. | F-score and IoU. | About 25% relative IoU gain for the deformation class on out-of-domain data (250 images), using filtered synthetic augmentation (page 214 and Figure 2). | Synthetic-to-real domain gap; no physical crush measurement in millimetres. | Supports controlled synthetic image generation to improve model generalisation. |
+| **Valach et al. (2026)** – From Wrecks to Wisdom: Recovering Crash Mechanics from Real-World Multi-View Photos | Predict crash descriptors from photos of real crashes, including the crush extent grade of the Collision Deformation Classification (CDC, 1 to 9). | SwinV2 image backbone on up to nine exterior views per case, joined by a transformer; one output head per target. | 17.5k real crash cases from CISS (15.2k training, 1.15k validation, 1.15k test). | For crush extent: accuracy, accuracy within one grade, MAE in grades. | Crush extent: 54.3% exact and 85.9% within one grade. Always guessing the most common grade gives 43.6% exact. | No synthetic images. Crush extent is trained as separate classes although the grades are ordered; the authors call it weakly observable. Preprint, no peer review stated. | The closest work we found to grading crush depth from photos. It trains on real crashes with several views per case; it does not test generated images. |
+| **Trabucco et al. (2024)** – Effective Data Augmentation With Diffusion Models (DA-Fusion) | Improve image classifiers when few labelled images exist. | Edits real training images with a pretrained Stable Diffusion model. | Few-shot tasks from COCO and PASCAL VOC, and a weed recognition set (Leafy Spurge), among others. | Classification accuracy. | Up to about 5 percentage points over rotation and flip augmentation on PASCAL and COCO in the stricter test, where the diffusion model is made to forget the classes. | No explicit control over how an image changes. Classification only. | Supports editing real photos with diffusion to extend a small training set. We need more control, because the crush must not change by accident. |
+| **Gong et al. (2022)** – RankSim: Ranking Similarity Regularization for Deep Imbalanced Regression | Improve regression when some label ranges are rare. | A training term that makes the order of neighbours in feature space match their order in label space. | IMDB-WIKI-DIR, AgeDB-DIR, STS-B-DIR. | Regression error and correlation on the benchmarks. | Better than earlier methods on the three benchmarks, and works together with them. | Needs a label for every sample; not tested on vehicles. | Shows that order can guide a regression model, the idea behind the midterm ranking plan. |
 
 Also related: **CrashCar101** (Parslov et al., WACV 2024) renders 101,050 synthetic images of procedurally damaged 3D car models with part and damage labels; adding them to real data improved part segmentation on real photos. It labels damage regions and does not measure crush depth [6].
+
+**CarDD** (Wang et al., 2023) is a public dataset of 4,000 car damage photos with more than 9,000 marked damages in six categories, such as dent, scratch and broken lamp. It says what kind of damage is visible and has no crush depth [10].
 
 ## 2. Conclusions and Project Decisions
 
@@ -25,6 +30,8 @@ Also related: **CrashCar101** (Parslov et al., WACV 2024) renders 101,050 synthe
 ## 3. Research Gap and Proposed Novelty
 
 Unlike the reviewed studies, we aim to estimate X20 in millimetres: how far the left corner of the front bumper moved back relative to a rear reference point, from paired pre-crash and post-crash side-view images.
+
+Valach et al. (2026), added after the midterm, predict a crush grade from real crash photos. The gap stated here is therefore about millimetres from a photo pair and about the effect of generated images, not about reading crush from photos in general.
 
 The main research question is whether synthetic intermediate crush images, used only to teach the order of crush (more crushed vs. less crushed, with no invented mm values), can reduce X20 prediction error on unseen real crash tests.
 
@@ -69,3 +76,27 @@ Estimating Automobile Crash Characteristics from Images using Deep Learning. The
 CrashCar101: Procedural Generation for Damage Assessment. WACV 2024.
 
 https://openaccess.thecvf.com/content/WACV2024/papers/Parslov_CrashCar101_Procedural_Generation_for_Damage_Assessment_WACV_2024_paper.pdf
+
+**[7] Valach et al. (2026).**
+
+From Wrecks to Wisdom: Recovering Crash Mechanics from Real-World Multi-View Photos. arXiv:2609.39486. Crush extent results: Table 2.
+
+https://arxiv.org/abs/2609.39486
+
+**[8] Trabucco et al. (2024).**
+
+Effective Data Augmentation With Diffusion Models. ICLR 2024. Results: Figure 6.
+
+https://arxiv.org/abs/2302.07944
+
+**[9] Gong et al. (2022).**
+
+RankSim: Ranking Similarity Regularization for Deep Imbalanced Regression. ICML 2022, PMLR 162:7634-7649.
+
+https://proceedings.mlr.press/v162/gong22a.html
+
+**[10] Wang et al. (2023).**
+
+CarDD: A New Dataset for Vision-Based Car Damage Detection. IEEE Transactions on Intelligent Transportation Systems, vol. 24, no. 7.
+
+https://arxiv.org/abs/2211.00945
