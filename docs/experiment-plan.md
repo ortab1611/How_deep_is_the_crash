@@ -45,7 +45,7 @@ The 17 undamaged cars count as light. CISS photos are never used for training.
 | C | The same cars in street scenes made with generative AI |
 | B+C | Both |
 
-**TO CONFIRM:** the final choice of these three sets has not been approved yet.
+We train a separate model on each of the three sets, always from the same starting point. Training on B and C separately lets us measure what the generated scenes add. B+C shows whether using both together helps.
 
 ## 6. Model and fairness
 
