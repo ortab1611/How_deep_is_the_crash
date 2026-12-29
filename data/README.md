@@ -1,38 +1,17 @@
-# Data notes
+# Data
 
-The photos and measurements come from the public [NHTSA Vehicle Crash Test Database](https://www.nhtsa.gov/research-data/databases-and-software). This repository does not hold them. It holds only [`folds_5.csv`](folds_5.csv): the test id, model family and fold of each of the 125 development pairs, with no measurements.
+The photos, the generated pictures and the answers for single cars are not in this repository. They are kept private.
 
-## How the midterm set was built
+| Set | Photos | Cars | Source |
+| :-- | --: | --: | :-- |
+| Training | 307 | 252 | Laboratory crash tests from the [NHTSA Vehicle Crash Test Database](https://www.nhtsa.gov/research-data/databases-and-software), and one car from MwRSF |
+| Validation | 98 | 98 | Real crashes from NHTSA's [Crash Investigation Sampling System (CISS)](https://www.nhtsa.gov/crash-data-systems/crash-investigation-sampling-system), photographed after towing |
+| Test | 72 | 72 | Real crashes from CISS, photographed at the scene. Closed until everything is locked |
 
-A pair is usable when both side photos show the same vehicle from a comparable view, and the test report gives X20.
+The number of cars in each grade is in the [experiment plan](../docs/experiment-plan.md#4-data). In the training set, a car that was also photographed before its test counts as two cars, one of them light. There are 17 of these.
 
-| Group | Pairs | Use |
-| :-- | --: | :-- |
-| Training | 100 | Fitting and image generation |
-| Validation | 25 | Choices during development |
-| Locked test | 30 | Not opened during development |
-| Supplementary | 16 | Not training data, and not a second independent test |
+**Training pictures.** Every training photo gives one B picture and one C picture. Both have the same kind of scene (day, parking lot or night). The kinds of scene are shared out evenly inside every grade and photo angle, so that the background says nothing about the grade. The 18 road photos are free to use (CC0).
 
-No model family appears both in the development pairs and in the locked test.
+**No mixing.** Photos of real crashes are never used for training, and no crash appears in both validation and test.
 
-## Rebuilding the development set
-
-1. Look up each test id from `folds_5.csv` in the NHTSA database.
-2. Save the left side view before the test and the left side view after it.
-3. Read X20 in the test report. It is the rearward movement of the left side of the front bumper, measured from a rear reference point: the distance before the test minus the distance after it. In the reports the row is "RSOV to Left Side of Front Bumper".
-4. Write one row per pair in `midterm_data.csv`:
-
-| Column | Meaning |
-| :-- | :-- |
-| `id` | NHTSA test number |
-| `vehicle` | Make, model and year |
-| `family` | Model family, used to keep related cars in the same fold |
-| `relative_before_path`, `relative_after_path` | Photo paths, relative to the folder of the CSV |
-| `x20_mm` | X20 in millimetres |
-| `midterm_split` | `train` or `validation` |
-
-The list of which 25 pairs are validation is part of the private file. Without it, `median_baseline_cv.py` can still be rebuilt from `folds_5.csv` and the public reports. The other baseline scripts also check for the 100/25 split, so they need the private file.
-
-## What stays out of the repository
-
-Photos, generated images, measurements per vehicle, predictions per vehicle, credentials, and everything about the locked test pairs.
+The data of the first question, with photo pairs and measurements in millimetres, is described in [`early_stage/data/`](../early_stage/data/README.md).

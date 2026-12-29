@@ -1,18 +1,19 @@
-# Notebooks after the midterm
+# Notebooks
 
-Pilots for the direction we are considering after the midterm feedback: put a crash-test car into a street scene without changing its damage. The direction is not final. Notebooks 01 to 07 are in [`midterm/notebooks/`](../midterm/notebooks/README.md).
+They run in this order. The numbers continue from the notebooks of the [early stage](../early_stage/README.md), 01 to 11.
 
-The pilots use photos of training cars after the crash. Notebooks 08 and 09 use the front-corner view of one car (2018 Chevrolet Equinox, NHTSA test 10149), notebook 10 the same view of ten cars, and notebook 11 forty photos from four angles. The original car pixels are pasted back in every result. Nothing was trained.
+| Notebook | What it does |
+| :-- | :-- |
+| [12_cut_out_all_cars](12_cut_out_all_cars.ipynb) | Cuts the car out of every crash-test photo with YOLO and SAM |
+| [13_make_street_pictures](13_make_street_pictures.ipynb) | Makes one B picture (real road photo) and one C picture ([generated scene](https://arxiv.org/abs/2404.10157)) of every car |
+| [13b_finish_street_pictures](13b_finish_street_pictures.ipynb) | Paints the pictures that failed the check again, leaves out unusable photos, and joins everything |
+| [13c_more_training_sets](13c_more_training_sets.ipynb) | Makes a second B picture of every car on another road, and set A from the original photos |
+| [14_train_damage_grade](14_train_damage_grade.ipynb) | Trains DINOv2-small on B, C and B+C, and measures it on real crashes |
+| [14b_improvement_round](14b_improvement_round.ipynb) | The improvement round: larger cars in the training pictures, and the sets A and B+B |
+| [15_compare_sets](15_compare_sets.ipynb) | Compares the sets with a 95% bootstrap interval |
 
-| Notebook | What it tries | Result, judged by eye |
-| :-- | :-- | :-- |
-| [08_street_scene_one_car](08_street_scene_one_car.ipynb) | Cut the car out (Mask R-CNN + SAM), then paste it on a real road photo, or let SDXL inpainting paint the scene or a strip around the car | The cut-out is clean. Plain pasting looks like a sticker. SDXL scenes look convincing, but in 3 of 3 it painted extra crumpled metal behind and beside the hood. The strip version leaves a grey halo |
-| [09_street_scene_no_added_damage](09_street_scene_no_added_damage.ipynb) | Way 1: a diffusion model trained not to extend the object ([Eshratifar et al., 2024](https://arxiv.org/abs/2404.10157)). Way 2: SDXL repaints an empty road, then the car is pasted with a shadow drawn by code | No added metal in 6 of 6 pictures of way 1 and 3 of 3 of way 2. Way 1 gives more varied scenes; its rain looks exaggerated. Way 2 stays close to the source photo, and its night is not dark |
-| [10_street_scene_ten_cars](10_street_scene_ten_cars.ipynb) | Way 1 of notebook 09 on ten different training cars, three scenes each, next to plain pasting. Both get the same drawn shadow | The crushed front is complete in all 10 cut-outs (one box was set by hand). 25 of 30 generated pictures add nothing to the car. In the other 5 the model added something small: a dark piece at the bumper, a faint shape behind the hood (2 cars), a strip under the bumper, and a side mirror |
-| [11_street_scene_all_angles](11_street_scene_all_angles.ipynb) | The method of notebook 10 on 40 photos: ten each from the left side, right side, left front corner and right front corner, three scenes per photo. YOLO and SAM cut the car out. Pictures with 0.2% or more added area are painted again. Rule set before the run: an angle passes if at least 8 of its 10 cars pass | **All four angles passed: left side 9 of 10, right side 9, left corner 9, right corner 8.** Two failures began in the cut-out (a missing rear wheel in a very dark photo; laboratory floor taken in with a fallen bumper). In the other three the scene added something that looks like part of the car. The right corner is exactly at the limit, and one of its passes was a close call: a dark strip under the bumper, judged to be a shadow. With an earlier cut-out step the right corner did not pass (3 of 5, then 7 of 10 on other cars). The left corner had no severe cars |
+**Checked by eye.** We looked at every cut-out and every training picture. The automatic check in notebook 13 finds many of the pictures where the model added something to the car, but not all of them.
 
-**Known limits.** Judged by eye by one reviewer. The prompts and the hand-set box of notebook 10 were tuned on the same ten cars, so its numbers are not a test on new cars. The laboratory stickers and tape are still on the cars.
+**Where they run.** Notebooks 12, 13 and 13b need a GPU on Kaggle or Colab. Notebooks 14 and 14b need any GPU, also a Mac with Apple silicon. Notebooks 13c and 15 need no GPU.
 
-**The automatic check.** It missed one of three pictures with added metal in notebook 09. In notebook 10, all 5 pictures with an addition scored 0.2% or more, together with 1 clean picture; the other 24 scored 0.1% or less. A cut-off at 0.2% was chosen after seeing these results. Notebook 11 used it on other cars. It caught several real additions, but gave 0.0% to all three pictures that failed because of an addition. It also cannot see a cut-out that is itself wrong. Every picture still has to be looked at.
-
-The notebooks run on Kaggle with a T4 GPU and Internet on. Notebooks 08 to 10 download the photos themselves; notebook 11 reads them from a private Kaggle dataset. All are stored here without outputs.
+All notebooks are stored without outputs, because the outputs show private photos.

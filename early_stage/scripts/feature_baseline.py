@@ -8,7 +8,7 @@ reported next to them for comparison.
 
 Two evaluations, the same as for the median baseline:
   * holdout: fit on the 100 'train' rows, predict the 25 'validation' rows,
-  * 5 folds: the fixed family-grouped folds in data/folds_5.csv.
+  * 5 folds: the fixed family-grouped folds in early_stage/data/folds_5.csv.
 
 The ridge strength (alpha) is chosen by RidgeCV on the training rows only.
 
@@ -17,7 +17,7 @@ relative to its folder) and an output folder OUTSIDE the repository. The
 output folder gets the cached features, the per-vehicle predictions (rounded
 to 0.1 mm) and one plot. All of it is private: never commit it.
 
-    python midterm/scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs
+    python early_stage/scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs
 
 Add --pair after_only to describe a pair by the after photo alone. It answers
 one question: does the before photo help? --pair before_only uses the undamaged
@@ -39,7 +39,7 @@ import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
-FOLDS_FILE = REPO / "data" / "folds_5.csv"
+FOLDS_FILE = REPO / "early_stage" / "data" / "folds_5.csv"
 SPLIT_COLUMNS = ("midterm_split", "split_midterm")
 MODELS = ("median", "resnet18", "dinov2_small")
 SIDE = {"resnet18": 224, "dinov2_small": 448}

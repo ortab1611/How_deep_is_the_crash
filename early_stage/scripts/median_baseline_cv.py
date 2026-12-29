@@ -7,13 +7,13 @@ MAE and RMSE of every fold plus their mean and spread.
 
 Pairs of the same model family always stay in the same fold, so a model is
 never checked on a vehicle family it has already seen. The folds are read from
-data/folds_5.csv (made by midterm/scripts/make_folds.py), so every script and every
+early_stage/data/folds_5.csv (made by early_stage/scripts/make_folds.py), so every script and every
 machine uses exactly the same folds.
 
 The data file is not in this repository. Pass the path to the manifest CSV,
 which needs the columns id and x20_mm.
 
-    python midterm/scripts/median_baseline_cv.py path/to/midterm_data.csv [data/folds_5.csv]
+    python early_stage/scripts/median_baseline_cv.py path/to/midterm_data.csv [early_stage/data/folds_5.csv]
 """
 
 import csv
@@ -22,7 +22,7 @@ import statistics
 import sys
 from pathlib import Path
 
-DEFAULT_FOLDS = Path(__file__).resolve().parents[2] / "data" / "folds_5.csv"
+DEFAULT_FOLDS = Path(__file__).resolve().parents[2] / "early_stage" / "data" / "folds_5.csv"
 
 
 def load(path: str, folds_path: str) -> tuple[list[float], list[str], list[int]]:

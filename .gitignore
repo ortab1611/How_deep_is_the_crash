@@ -14,7 +14,9 @@ venv/
 # Local data and model artifacts
 /data/*
 !/data/README.md
-!/data/folds_5.csv
+/early_stage/data/*
+!/early_stage/data/README.md
+!/early_stage/data/folds_5.csv
 datasets/
 checkpoints/
 outputs/
@@ -23,6 +25,12 @@ runs/
 *.pt
 *.ckpt
 *.safetensors
+
+# Answers for single photos, private tables and packed pictures
+predictions.csv
+new_predictions.csv
+boxes.csv
+*.zip
 
 # Local OS and editor files
 .DS_Store
