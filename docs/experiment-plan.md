@@ -86,7 +86,7 @@ We trained the models on B, C and B+C and measured them on the validation photos
 | Linear layer only | 0.519 | 0.437 | 0.467 |
 | Linear layer and the last two DINOv2 blocks | 0.504 | 0.515 | 0.530 |
 
-By the rule in section 6, we use the second option for every set. The difference C minus B is 0.010, with a 95% interval from -0.035 to 0.054, so there is no clear difference on validation.
+By the rule in section 6, we use the second option for every set. The difference C minus B is 0.010, with a 95% interval from -0.035 to 0.056, so there is no clear difference on validation.
 
 **What we change, and why**
 
