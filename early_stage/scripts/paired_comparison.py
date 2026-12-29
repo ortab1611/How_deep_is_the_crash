@@ -1,10 +1,10 @@
 """Paired comparison of pair features: full against after_only and before_only.
 
-midterm/scripts/feature_baseline.py reports each version separately. This script asks
+early_stage/scripts/feature_baseline.py reports each version separately. This script asks
 whether the difference between two versions is larger than chance, vehicle by
 vehicle. For every network (ResNet-18, DINOv2-small) and every one of the 125
 development pairs it takes the out-of-fold prediction of the 5 fixed folds
-(data/folds_5.csv), exactly as feature_baseline.py computes it, and the
+(early_stage/data/folds_5.csv), exactly as feature_baseline.py computes it, and the
 absolute error against x20_mm. For a version V the paired difference of one
 vehicle is |error of V| - |error of full|: positive means V is worse.
 
@@ -16,7 +16,7 @@ two cars of one family are not independent. Percentile interval.
 The data is not in this repository. --out must be the private output folder of
 feature_baseline.py: the cached features are read from it. Nothing is written.
 
-    python midterm/scripts/paired_comparison.py path/to/midterm_data.csv --out path/to/private_outputs
+    python early_stage/scripts/paired_comparison.py path/to/midterm_data.csv --out path/to/private_outputs
 """
 
 import argparse
@@ -60,7 +60,7 @@ def main() -> None:
         sys.exit("Every row needs a value in the 'family' column.")
     for name in NETWORKS:
         if not (out / f"features_{name}.npz").exists():
-            sys.exit(f"No cached features in {out}: run midterm/scripts/feature_baseline.py with this --out first.")
+            sys.exit(f"No cached features in {out}: run early_stage/scripts/feature_baseline.py with this --out first.")
 
     y = df["x20_mm"].to_numpy(dtype=float)
     family = df["family"].astype(str).str.strip().to_numpy()

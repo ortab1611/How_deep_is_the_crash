@@ -2,7 +2,7 @@
 
 Written on 28 December 2026, before any model was trained on these sets. If a rule changes later, we will note the change and the reason here. Changes so far are in [section 10](#10-changes).
 
-This plan covers the stage after the midterm. The earlier plan is in [`midterm/docs/experiment-plan.md`](../midterm/docs/experiment-plan.md).
+This plan covers the stage after the midterm. The plan for the first question is in [`early_stage/docs/`](../early_stage/docs/experiment-plan.md).
 
 ## 1. The question
 

@@ -1,48 +1,72 @@
 <h1 align="center">How Deep Is the Crush?</h1>
 
 <p align="center">
-  <img src="assets/crush-banner.svg" alt="A schematic of a vehicle before and after a crash test, with the front bumper marked" width="960">
+  One photo of a car after a frontal crash. How deep is the damage: <strong>light</strong>, <strong>moderate</strong> or <strong>severe</strong>?
 </p>
 
 <p align="center">
-  Estimating frontal crash damage from photos, and testing whether generated images help.
-</p>
-
-<p align="center">
-  <a href="midterm/README.md"><strong>Midterm stage</strong></a> |
-  <a href="slides/README.md">Slides</a> |
+  <a href="docs/experiment-plan.md">Experiment plan</a> |
+  <a href="notebooks/README.md">Notebooks</a> |
+  <a href="results/README.md">Results</a> |
   <a href="data/README.md">Data</a> |
-  <a href="docs/previous-work.md">Previous work</a>
+  <a href="docs/previous-work.md">Previous work</a> |
+  <a href="early_stage/README.md">Early stage</a>
 </p>
 
-> **Status, December 2026.** The first stage is complete and documented in [`midterm/`](midterm/README.md). After the midterm feedback we are redefining the research question around photos taken outside the laboratory. The new question and plan will be added here once they are settled.
+## The question
 
-## What we have so far
+Crash-test laboratories measure exactly how deep every car was crushed, but their photos look nothing like a photo from a real accident. We want a model that learns from the laboratory cars and works on real ones, so we cut the cars out and put them in street scenes.
 
-The first stage estimated **X20**, how far the left side of the front bumper moved back in a crash test, from one photo before the test and one after it.
+**Do scenes painted by a generative model teach the damage model better than simply pasting the cars onto real road photos?**
 
-| Model, 125 development pairs, 5 folds | Mean absolute error |
-| :-- | --: |
-| Always guess the training median | 136.9 ± 28.3 mm |
-| ResNet-18, pretrained, no training on our images | 103.3 ± 10.6 mm |
-| DINOv2-small, pretrained, no training on our images | 98.2 ± 9.6 mm |
-| DINOv2-small, **before photo only** | 93.5 ± 12.7 mm |
+```mermaid
+flowchart LR
+    A["Crash-test photo<br/>with a measured crush depth"] --> B["Cut out the car"]
+    B --> C["<b>B</b>: paste it on a<br/>real road photo"]
+    B --> D["<b>C</b>: a generative model<br/>paints a street around it"]
+    C --> E["Train the same model<br/>on B, on C and on B+C"]
+    D --> E
+    E --> F["Measure on photos<br/>of real crashes"]
+```
 
-The last row matters most. A model that never saw the damage did about as well as one that did, so these numbers give no evidence that the models read the damage. The [midterm summary](midterm/README.md) covers this, the image generation pilots, and what failed.
+The pixels of the car always come from the original photo, so the damage stays as it was measured. Only the light on the car changes, by the same amount in B and in C.
+
+## Where we are
+
+*29 December 2026.* The training pictures are ready and the first models are trained. The test set of real crashes is still closed.
+
+| Trained on | Pictures | Macro-F1 on validation |
+| :-- | --: | --: |
+| **B**: pasted on real roads | 307 | 0.504 ± 0.052 |
+| **C**: generated scenes | 307 | 0.515 ± 0.023 |
+| **B+C**: both | 614 | 0.530 ± 0.034 |
+| Guessing | | about 0.33 |
+
+*98 photos of real crashes; mean ± standard deviation over 5 seeds.*
+
+The models do better than guessing, although they never saw a real crash in training. The differences between the three sets are too small to say which one is better. We are now running [one improvement round](docs/experiment-plan.md#10-changes), planned before training, and then we open the test set once. More numbers are in the [results](results/README.md).
+
+## What the grades mean
+
+The grade is how deep the front was pushed in, not how bad the car looks. A car with its bumper torn off can still be light, if the structure behind it did not move. The grades follow the zones of the SAE J224 standard: the length from the front bumper to the base of the windshield is divided into five equal zones, and the grade is the deepest zone the damage reaches.
+
+| Zone reached | Grade |
+| :-- | :-- |
+| 1 | light |
+| 2 | moderate |
+| 3 or more | severe |
 
 ## Repository map
 
 | Path | Contents |
 | :-- | :-- |
-| [`midterm/`](midterm/README.md) | The first stage: plan, notebooks, scripts and results |
-| [`data/`](data/README.md) | Where the data comes from, how to rebuild it, and the fixed folds |
-| [`docs/`](docs/previous-work.md) | Previous work |
-| [`slides/`](slides/README.md) | Proposal and midterm decks |
-| [`notebooks/`](notebooks/README.md) | Pilots after the midterm |
+| [`docs/`](docs/experiment-plan.md) | The experiment plan, with every change and its reason, and previous work |
+| [`notebooks/`](notebooks/README.md) | The work in order: cut out the cars, make the pictures, train, compare |
+| [`results/`](results/README.md) | Results so far |
+| [`data/`](data/README.md) | Where the photos come from, and why they are not here |
+| [`early_stage/`](early_stage/README.md) | The work from before the topic changed, including the proposal and the midterm presentation |
 
-Code and results of the next stage will go in `scripts/` and `results/` at the top level.
-
-## Setup
+## Running the code
 
 ```bash
 git clone https://github.com/ortab1611/How_deep_is_the_crash.git
@@ -52,9 +76,9 @@ source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-The [midterm README](midterm/README.md#running-the-baselines) lists the commands and the numbers they should give. The photos and measurements are not in this repository; the [data notes](data/README.md) explain how to rebuild them.
+The photos are private, but three notebooks run without them on made-up pictures or answers: [14](notebooks/14_train_damage_grade.ipynb), [14b](notebooks/14b_improvement_round.ipynb) and [15](notebooks/15_compare_sets.ipynb). This shows that the code works; the numbers mean nothing.
 
-**Scope:** controlled crash tests only, so far. This is not a validated forensic or insurance tool.
+**Limits.** This is a course project. It is not a validated tool for insurance or accident investigation. The sets of real crashes are small, so small differences may not be detected.
 
 ---
 

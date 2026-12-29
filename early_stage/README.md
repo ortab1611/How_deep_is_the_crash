@@ -1,6 +1,8 @@
-# Midterm stage: X20 from a before-and-after pair
+# Early stage: X20 from a before-and-after pair
 
-This folder is the first stage of the project, as it stood at the midterm presentation (21.12.2026). It is kept as a record. The [midterm slides](../slides/midterm-presentation.pdf) tell the same story in 17 slides.
+This folder holds the work from before the topic changed: the first question, as it stood at the midterm presentation (21.12.2026), and the first tests of the new idea. It is kept as a record. The current work is in the [main README](../README.md). The [midterm slides](slides/midterm-presentation.pdf) tell the same story in 17 slides.
+
+<p align="center"><img src="assets/crush-banner.svg" alt="A schematic of a vehicle before and after a crash test, with the front bumper marked" width="720"></p>
 
 ## In short
 
@@ -18,18 +20,21 @@ This folder is the first stage of the project, as it stood at the midterm presen
 | [notebooks/](notebooks/README.md) | Data exploration, error analysis, and generation pilots 01 to 07, including the ones that failed |
 | [scripts/](scripts/) | Folds, baselines, paired comparison, and the warp |
 | [results/](results/README.md) | Baseline numbers and the synthetic-image check |
+| [data/](data/README.md) | How the photo pairs were built, and the fixed folds |
+| [slides/](slides/README.md) | The proposal and the midterm presentation |
+| [street_scene_pilots/](street_scene_pilots/README.md) | Notebooks 08 to 11: the first tests of putting a crash-test car in a street scene. They led to the current question |
 
 ## Running the baselines
 
-Install the packages from the main [README](../README.md#setup) and prepare the private CSV described in the [data notes](../data/README.md). Run from the root of the repository, in this order:
+Install the packages from the main [README](../README.md#running-the-code) and prepare the private CSV described in the [data notes](data/README.md). Run from the root of the repository, in this order:
 
 ```bash
-python midterm/scripts/median_baseline.py path/to/midterm_data.csv
-python midterm/scripts/median_baseline_cv.py path/to/midterm_data.csv
-python midterm/scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs
-python midterm/scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs --pair after_only
-python midterm/scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs --pair before_only
-python midterm/scripts/paired_comparison.py path/to/midterm_data.csv --out path/to/private_outputs
+python early_stage/scripts/median_baseline.py path/to/midterm_data.csv
+python early_stage/scripts/median_baseline_cv.py path/to/midterm_data.csv
+python early_stage/scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs
+python early_stage/scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs --pair after_only
+python early_stage/scripts/feature_baseline.py path/to/midterm_data.csv --out path/to/private_outputs --pair before_only
+python early_stage/scripts/paired_comparison.py path/to/midterm_data.csv --out path/to/private_outputs
 ```
 
 | Script | Expected result (MAE) |
@@ -48,7 +53,7 @@ The rest of this page is the project README as it was at the midterm. Its open t
 
 Put two side-view photos of the **same vehicle** side by side: one before a controlled frontal crash test and one after. We estimate **X20**, the change in distance from a rear reference point to the left side of the front bumper. It's a specific bumper measurement, not the maximum crush depth, a damage grade, or an estimate of speed.
 
-> **A real example:** In NHTSA test **14127**, the distance for a Ford Maverick went from **5,040 mm** to **4,829 mm**. The difference is **211 mm**. That's a measurement from the report, not a prediction. See appendix A2 in the [proposal](../slides/project-proposal.pdf).
+> **A real example:** In NHTSA test **14127**, the distance for a Ford Maverick went from **5,040 mm** to **4,829 mm**. The difference is **211 mm**. That's a measurement from the report, not a prediction. See appendix A2 in the [proposal](slides/project-proposal.pdf).
 
 ## The experiment: what do the extra images teach?
 

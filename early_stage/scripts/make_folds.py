@@ -3,7 +3,7 @@
 scikit-learn's GroupKFold has changed how it assigns groups to folds between
 versions, so the same code gave different folds (and different numbers) on
 different machines. This script assigns the folds itself, with a rule that
-does not depend on any library version, and writes them to data/folds_5.csv.
+does not depend on any library version, and writes them to early_stage/data/folds_5.csv.
 
 Rule: model families are sorted by size (largest first, then by name), and each
 family goes to the fold that has the fewest pairs so far (the lowest fold
@@ -12,7 +12,7 @@ pairs are used; the locked test pairs are not in the input.
 
 The output has only id, family and fold, no labels, so it is committed.
 
-    python midterm/scripts/make_folds.py path/to/midterm_data.csv data/folds_5.csv
+    python early_stage/scripts/make_folds.py path/to/midterm_data.csv early_stage/data/folds_5.csv
 """
 
 import csv
