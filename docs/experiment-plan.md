@@ -138,3 +138,17 @@ By the rule in section 6, we use the second option for every set. The difference
 
 - Attempt 2 adds the order of the grades to the loss and keeps `C = 0.003`.
 - Attempt 3 uses DINOv2-base, which gives 768 numbers for every picture. The strength is chosen again in the same way, on laboratory cars only.
+
+#### A second generated set, C2 (added on 30 December, before we saw any picture of it)
+
+**Why.** After the three attempts, B still scores higher than C on the validation photos with the model we keep. In C the street is painted by a model from 2024. We want to know if a newer and larger model, FLUX.1 Fill, gives better training pictures. The idea came after we saw the validation results, so C2 is an extra set and does not replace C.
+
+**What stays the same as in C.** The 307 photos, the car, its size and place, the shadow, the light, the kind of scene for every photo, the prompts, and the automatic filter with up to four tries. Two things come with the new model: it paints at 1024 x 768 instead of 768 x 576, and it has no list of things to avoid.
+
+**Rules, set before we saw any picture**
+
+1. A trial on 10 cars drawn at random (notebook 17). We go on to all the photos only if at least 8 of the 10 pictures are good, and only if all of them can be ready by the evening of 1 January 2027.
+2. All 307 pictures are made with the settings of the trial (notebook 18), and every picture is checked by eye.
+3. The model we keep is trained once on C2, with the same settings as for the other sets.
+4. C against B is still the main comparison. C2 against B and C2 against C are secondary comparisons. We report C2 also if it does not help, and also if it stops after the trial.
+5. The date of the lock does not move: the evening of 2 January 2027. If C2 is not ready by then, it is not part of the test.
