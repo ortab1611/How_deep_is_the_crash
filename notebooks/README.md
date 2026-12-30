@@ -10,12 +10,13 @@ They run in this order. The numbers continue from the notebooks of the [early st
 | [13c_more_training_sets](13c_more_training_sets.ipynb) | Makes a second B picture of every car on another road, and set A from the original photos |
 | [14_train_damage_grade](14_train_damage_grade.ipynb) | Trains DINOv2-small on B, C and B+C, and measures it on real crashes |
 | [14b_improvement_round](14b_improvement_round.ipynb) | The improvement round: larger cars in the training pictures, and the sets A and B+B |
-| [14c_more_attempts](14c_more_attempts.ipynb) | More attempts to improve the model: teaching the order of the grades, and a larger model |
+| [14d_simple_model](14d_simple_model.ipynb) | A simpler model: DINOv2 is not trained, only one linear layer with strong regularization |
+| [14c_more_attempts](14c_more_attempts.ipynb) | Two changes to the simple model of notebook 14d: teaching the order of the grades, and the larger DINOv2-base |
 | [15_compare_sets](15_compare_sets.ipynb) | Compares the sets with a 95% bootstrap interval |
 | [16_zero_shot](16_zero_shot.ipynb) | A reference point: CLIP grades the damage without any training |
 
 **Checked by eye.** We looked at every cut-out and every training picture. The automatic check in notebook 13 finds many of the pictures where the model added something to the car, but not all of them.
 
-**Where they run.** Notebooks 12, 13 and 13b need a GPU on Kaggle or Colab. Notebooks 14, 14b and 14c need any GPU, also a Mac with Apple silicon. Notebooks 13c, 15 and 16 need no GPU.
+**Where they run.** Notebooks 12, 13 and 13b need a GPU on Kaggle or Colab. Notebooks 14 and 14b need any GPU, also a Mac with Apple silicon. Notebooks 13c, 14c, 14d, 15 and 16 need no GPU.
 
 All notebooks are stored without outputs, because the outputs show private photos.

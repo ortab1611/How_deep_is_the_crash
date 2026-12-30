@@ -1,4 +1,4 @@
-# Python 3.10 or newer. Covers the training and comparison notebooks (14, 14b, 14c, 15, 16), notebook 13c, and early_stage/scripts.
+# Python 3.10 or newer. Covers the training and comparison notebooks (14, 14b, 14c, 14d, 15, 16), notebook 13c, and early_stage/scripts.
 # The notebooks that cut out cars or paint scenes install their own extra packages on Colab or Kaggle.
 numpy
 pandas
