@@ -102,3 +102,23 @@ By the rule in section 6, we use the second option for every set. The difference
 - This is the only improvement round. After it we lock everything and open the test once.
 
 **Photos that were left out.** We removed four training photos after looking at every picture: in one a wheel was missing from the cut-out, in one laboratory equipment stood in front of the car, and in two the front was too dark to see the damage. We removed one validation photo because the front of the car was hidden. The table in section 4 has the updated numbers.
+
+### 30 December 2026: up to three more attempts, before opening the test
+
+**What the first round showed.** The larger cars did not help. The average validation macro-F1 of B, C and B+C went down from 0.516 to 0.486, so by the rule we keep the pictures as they were. B+B reached almost the same score as B+C (0.526 and 0.530), so there is no sign that the generated scenes help more than a second real road. All the numbers are in the [results](../results/README.md).
+
+**What we change, and why.** We wrote that there would be only one round. There is still time before the deadline and the test set is still closed, so we allow up to three more attempts:
+
+1. **A simpler model.** Only the linear layer is trained, with stronger regularization. The training set is small, and a simpler model can memorise less of it. A first trial on the validation photos gave an average of about 0.57, but this version was found by trying things on the same photos, so the number may be too high. We will add the exact settings and the number of versions that were tried here before the full run.
+2. **Teaching the order of the grades.** In the loss so far, calling a light car severe costs the same as calling it moderate. We add the expected distance between the predicted and the true grade to the loss, with a weight of 1.
+3. **A larger model.** DINOv2-base instead of DINOv2-small, with everything else the same.
+
+**Rules for the attempts**
+
+- They run in this order. Each attempt starts from the best version that was kept so far and changes only one thing.
+- A change is kept only if the average validation macro-F1 of B, C and B+C rises by at least 0.02, compared with the version kept so far. The settings are the same for every set.
+- We report every attempt, also the ones that did not help.
+- With every attempt it is more likely that a gain on these 98 photos is luck. This is why there are at most three, and why only the test result counts for our conclusion.
+- We lock everything by the evening of 2 January 2027, and then open the test once. C against B is still the main comparison.
+
+**A model without training.** We also add a reference point: CLIP (`clip-vit-large-patch14-336`), a ready-made model that we do not train. It compares each photo with a few written descriptions of every grade. The descriptions are in notebook 16. They were written before CLIP saw any photo, and we do not change them after the result. This is not one of the three attempts and does not affect any choice. It runs once on the validation photos, and once on the test photos when the test set is opened.
