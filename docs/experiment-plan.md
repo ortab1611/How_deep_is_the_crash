@@ -122,3 +122,19 @@ By the rule in section 6, we use the second option for every set. The difference
 - We lock everything by the evening of 2 January 2027, and then open the test once. C against B is still the main comparison.
 
 **A model without training.** We also add a reference point: CLIP (`clip-vit-large-patch14-336`), a ready-made model that we do not train. It compares each photo with a few written descriptions of every grade. The descriptions are in notebook 16. They were written before CLIP saw any photo, and we do not change them after the result. This is not one of the three attempts and does not affect any choice. It runs once on the validation photos, and once on the test photos when the test set is opened.
+
+#### Settings of attempt 1 (added on 30 December, before its full run)
+
+- DINOv2-small stays exactly as downloaded. The two blocks are not trained.
+- Its 384 numbers for every picture are scaled to mean 0 and standard deviation 1 on the training pictures.
+- On top of them: logistic regression with an L2 penalty, `C = 0.003`, where a smaller `C` means stronger regularization. Every grade counts the same.
+- No random changes to the pictures. There are no training steps, and every seed gives the same answers.
+
+**What was tried first.** Eight strengths were scored on the validation photos. The average of B, C and B+C went from 0.375 for the weakest to 0.610 for the strongest. We do not use the strongest. The strength was chosen again on laboratory cars that the model did not see, without the validation photos, and that gave 0.003, with an average of 0.569 on validation. The idea to use a simpler model did come after we saw validation results. The same kind of model was also used in a side experiment with new camera angles, scored on the same validation photos. It did not change these settings.
+
+**What we already know.** The average is above the needed 0.536, so this attempt will be kept. The gain is 0.053, with a 95% interval from -0.004 to 0.108. With this model B scores higher than C on validation: C minus B is -0.072, with an interval from -0.145 to -0.003. The rule looks at the average of the three sets and not at which set wins, so this does not affect the choice. The full run adds the sets A and B+B.
+
+**What this means for attempts 2 and 3.** Both start from this model, so they also have no training steps.
+
+- Attempt 2 adds the order of the grades to the loss and keeps `C = 0.003`.
+- Attempt 3 uses DINOv2-base, which gives 768 numbers for every picture. The strength is chosen again in the same way, on laboratory cars only.
