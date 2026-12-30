@@ -156,3 +156,22 @@ By the rule in section 6, we use the second option for every set. The difference
 **Result of the trial (30 December, evening): we stop here, and C2 is not made.** Only 2 of the 10 pictures were good, and both were borderline. The rule needed 8. The pixels of the car itself did not change, but FLUX.1 Fill painted more car around it: longer bumpers, loose parts next to the crushed front, a roof rack, and once two motorcycle wheels under the front. In our task this looks like more damage, so the picture would no longer match its grade. The automatic filter also found added parts in 9 of the 10 pictures.
 
 One picture took 1.4 minutes on a Mac with 128 GB of memory, so time was not the problem. We did not change the prompts or the settings and try again. C keeps its older model, which was [made to avoid this problem](https://arxiv.org/abs/2404.10157).
+
+#### A set with crash-like scenes, C3 (added on 30 December, before we saw any picture of it)
+
+**Why.** In C every car stands on a city street or in a parking lot. Real crashes also happen in other places. On laboratory cars that the model did not see, C reaches 0.633, and on the validation photos only 0.542. B stays about the same, 0.615 and 0.614. One possible reason is that the scenes in C do not look like the places of real crashes. This is only a guess, and it came after we saw the validation results. A generative model can paint any place we ask for, so we can check it.
+
+**What changes.** Only the description of the place. There are six: a country road, an intersection, a highway, a street with houses, a gravel roadside and a suburban road. The exact words are in notebook 18. They come from general knowledge. No test photo was opened for this, and the words do not change after we see results. We do not ask for broken parts on the road, because they would look like damage.
+
+**What stays the same as in C.** The model that paints and its settings, the list of things to avoid, the filter with up to four tries, the 307 photos, the car, its size and place, the shadow, and the kind of light. The places are shared out evenly inside every grade and kind of light.
+
+**Rules, set before we saw any picture**
+
+1. A trial on the same 10 cars as for C2. The filter is part of the method here, as in C, so the pictures are judged after it. We go on only if at least 8 of the 10 pictures are good, and only if everything can be ready by the evening of 1 January 2027.
+2. Every one of the 307 pictures is checked by eye.
+3. The model we keep is trained once on C3, with the same settings as for the other sets.
+4. C against B is still the main comparison. C3 against C and C3 against B are secondary, and we report them also if C3 does not help.
+5. If C3 is better than B, it does not show that generated scenes are better than real roads in general, because the kind of place changed too and B did not get the same change.
+6. This is the last set we add. We lock by the evening of 2 January 2027, with or without C3.
+
+**Result of the trial (30 December, evening): we go on.** 9 of the 10 pictures were good. In the tenth, the model painted a long antenna on the roof, so that picture is painted again. No parts were added next to the crushed front in any of them. Two of the ten needed a second try because of the filter. One painting took about 16 seconds on a T4 GPU.
