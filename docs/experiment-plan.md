@@ -173,3 +173,5 @@ One picture took 1.4 minutes on a Mac with 128 GB of memory, so time was not the
 4. C against B is still the main comparison. C3 against C and C3 against B are secondary, and we report them also if C3 does not help.
 5. If C3 is better than B, it does not show that generated scenes are better than real roads in general, because the kind of place changed too and B did not get the same change.
 6. This is the last set we add. We lock by the evening of 2 January 2027, with or without C3.
+
+**Result of the trial (30 December, evening): we go on.** 9 of the 10 pictures were good. In the tenth, the model painted a long antenna on the roof, so that picture is painted again. No parts were added next to the crushed front in any of them. Two of the ten needed a second try because of the filter. One painting took about 16 seconds on a T4 GPU.
