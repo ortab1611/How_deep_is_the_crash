@@ -33,18 +33,20 @@ The pixels of the car always come from the original photo, so the damage stays a
 
 ## Where we are
 
-*29 December 2026.* The training pictures are ready and the first models are trained. The test set of real crashes is still closed.
+*30 December 2026.* The first models and one improvement round are done. The test set of real crashes is still closed.
 
 | Trained on | Pictures | Macro-F1 on validation |
 | :-- | --: | --: |
 | **B**: pasted on real roads | 307 | 0.504 ± 0.052 |
 | **C**: generated scenes | 307 | 0.515 ± 0.023 |
 | **B+C**: both | 614 | 0.530 ± 0.034 |
+| **B+B**: two real roads for every car | 614 | 0.526 ± 0.039 |
+| **A**: the original laboratory photos | 307 | 0.448 ± 0.054 |
 | Guessing | | about 0.33 |
 
 *98 photos of real crashes; mean ± standard deviation over 5 seeds.*
 
-The models do better than guessing, although they never saw a real crash in training. The differences between the three sets are too small to say which one is better. We are now running [one improvement round](docs/experiment-plan.md#10-changes), planned before training, and then we open the test set once. More numbers are in the [results](results/README.md).
+The models do better than guessing, although they never saw a real crash in training. The differences between the sets are too small to say which one is better. We are now trying [a few more changes](docs/experiment-plan.md#10-changes) to the model, each one planned before its full run. We lock everything by 2 January and then open the test set once. More numbers are in the [results](results/README.md).
 
 ## What the grades mean
 
@@ -76,7 +78,7 @@ source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-The photos are private, but three notebooks run without them on made-up pictures or answers: [14](notebooks/14_train_damage_grade.ipynb), [14b](notebooks/14b_improvement_round.ipynb) and [15](notebooks/15_compare_sets.ipynb). This shows that the code works; the numbers mean nothing.
+The photos are private, but four notebooks run without them on made-up pictures or answers: [14](notebooks/14_train_damage_grade.ipynb), [14b](notebooks/14b_improvement_round.ipynb), [14c](notebooks/14c_more_attempts.ipynb) and [15](notebooks/15_compare_sets.ipynb). This shows that the code works; the numbers mean nothing.
 
 **Limits.** This is a course project. It is not a validated tool for insurance or accident investigation. The sets of real crashes are small, so small differences may not be detected.
 
