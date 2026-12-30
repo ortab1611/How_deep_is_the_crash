@@ -14,11 +14,10 @@ They run in this order. The numbers continue from the notebooks of the [early st
 | [14c_more_attempts](14c_more_attempts.ipynb) | Two changes to the simple model of notebook 14d: teaching the order of the grades, and the larger DINOv2-base |
 | [15_compare_sets](15_compare_sets.ipynb) | Compares the sets with a 95% bootstrap interval |
 | [16_zero_shot](16_zero_shot.ipynb) | A reference point: CLIP grades the damage without any training |
-| [17_newer_scene_model_trial](17_newer_scene_model_trial.ipynb) | A trial on 10 cars: a newer model, [FLUX.1 Fill](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev), paints the street (set C2) |
-| [18_newer_scene_model_all](18_newer_scene_model_all.ipynb) | The same for all the training photos, only if the trial works |
+| [17_newer_scene_model_trial](17_newer_scene_model_trial.ipynb) | A trial on 10 cars: a newer model, [FLUX.1 Fill](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev), paints the street (set C2). The trial failed, so the full set was not made |
 
 **Checked by eye.** We looked at every cut-out and every training picture. The automatic check in notebook 13 finds many of the pictures where the model added something to the car, but not all of them.
 
-**Where they run.** Notebooks 12, 13 and 13b need a GPU on Kaggle or Colab. Notebooks 14 and 14b need any GPU, also a Mac with Apple silicon. Notebooks 13c, 14c, 14d, 15 and 16 need no GPU. Notebooks 17 and 18 need a Mac with Apple silicon and a Python environment of their own.
+**Where they run.** Notebooks 12, 13 and 13b need a GPU on Kaggle or Colab. Notebooks 14 and 14b need any GPU, also a Mac with Apple silicon. Notebooks 13c, 14c, 14d, 15 and 16 need no GPU. Notebook 17 needs a Mac with Apple silicon and a Python environment of its own.
 
 All notebooks are stored without outputs, because the outputs show private photos.

@@ -148,7 +148,11 @@ By the rule in section 6, we use the second option for every set. The difference
 **Rules, set before we saw any picture**
 
 1. A trial on 10 cars drawn at random (notebook 17). We go on to all the photos only if at least 8 of the 10 pictures are good, and only if all of them can be ready by the evening of 1 January 2027.
-2. All 307 pictures are made with the settings of the trial (notebook 18), and every picture is checked by eye.
+2. All 307 pictures are made with the settings of the trial, and every picture is checked by eye.
 3. The model we keep is trained once on C2, with the same settings as for the other sets.
 4. C against B is still the main comparison. C2 against B and C2 against C are secondary comparisons. We report C2 also if it does not help, and also if it stops after the trial.
 5. The date of the lock does not move: the evening of 2 January 2027. If C2 is not ready by then, it is not part of the test.
+
+**Result of the trial (30 December, evening): we stop here, and C2 is not made.** Only 2 of the 10 pictures were good, and both were borderline. The rule needed 8. The pixels of the car itself did not change, but FLUX.1 Fill painted more car around it: longer bumpers, loose parts next to the crushed front, a roof rack, and once two motorcycle wheels under the front. In our task this looks like more damage, so the picture would no longer match its grade. The automatic filter also found added parts in 9 of the 10 pictures.
+
+One picture took 1.4 minutes on a Mac with 128 GB of memory, so time was not the problem. We did not change the prompts or the settings and try again. C keeps its older model, which was [made to avoid this problem](https://arxiv.org/abs/2404.10157).
