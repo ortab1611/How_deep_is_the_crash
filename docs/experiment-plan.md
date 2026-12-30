@@ -120,3 +120,5 @@ By the rule in section 6, we use the second option for every set. The difference
 - We report every attempt, also the ones that did not help.
 - With every attempt it is more likely that a gain on these 98 photos is luck. This is why there are at most three, and why only the test result counts for our conclusion.
 - We lock everything by the evening of 2 January 2027, and then open the test once. C against B is still the main comparison.
+
+**A model without training.** We also add a reference point: CLIP (`clip-vit-large-patch14-336`), a ready-made model that we do not train. It compares each photo with a few written descriptions of every grade. The descriptions are in notebook 16. They were written before CLIP saw any photo, and we do not change them after the result. This is not one of the three attempts and does not affect any choice. It runs once on the validation photos, and once on the test photos when the test set is opened.

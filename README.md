@@ -78,7 +78,7 @@ source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-The photos are private, but four notebooks run without them on made-up pictures or answers: [14](notebooks/14_train_damage_grade.ipynb), [14b](notebooks/14b_improvement_round.ipynb), [14c](notebooks/14c_more_attempts.ipynb) and [15](notebooks/15_compare_sets.ipynb). This shows that the code works; the numbers mean nothing.
+The photos are private, but five notebooks run without them on made-up pictures or answers: [14](notebooks/14_train_damage_grade.ipynb), [14b](notebooks/14b_improvement_round.ipynb), [14c](notebooks/14c_more_attempts.ipynb), [15](notebooks/15_compare_sets.ipynb) and [16](notebooks/16_zero_shot.ipynb). This shows that the code works; the numbers mean nothing.
 
 **Limits.** This is a course project. It is not a validated tool for insurance or accident investigation. The sets of real crashes are small, so small differences may not be detected.
 
