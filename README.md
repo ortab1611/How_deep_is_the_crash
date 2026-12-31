@@ -33,20 +33,22 @@ The pixels of the car always come from the original photo, so the damage stays a
 
 ## Where we are
 
-*30 December 2026.* The first models and one improvement round are done. The test set of real crashes is still closed.
+*31 December 2026.* The model and all the settings are [locked](docs/experiment-plan.md#11-the-lock). The test set of real crashes is still closed, and it will be opened once.
 
 | Trained on | Pictures | Macro-F1 on validation |
 | :-- | --: | --: |
-| **B**: pasted on real roads | 307 | 0.504 ± 0.052 |
-| **C**: generated scenes | 307 | 0.515 ± 0.023 |
-| **B+C**: both | 614 | 0.530 ± 0.034 |
-| **B+B**: two real roads for every car | 614 | 0.526 ± 0.039 |
-| **A**: the original laboratory photos | 307 | 0.448 ± 0.054 |
+| **B**: pasted on real roads | 307 | 0.614 |
+| **B+B**: two real roads for every car | 614 | 0.560 |
+| **B+C**: both | 614 | 0.550 |
+| **C**: generated scenes | 307 | 0.542 |
+| **C3**: generated places where crashes happen | 307 | 0.537 |
+| **A**: the original laboratory photos | 307 | 0.481 |
 | Guessing | | about 0.33 |
+| CLIP, without training | | 0.281 |
 
-*98 photos of real crashes; mean ± standard deviation over 5 seeds.*
+*98 photos of real crashes. The settings were chosen on the same photos, so these numbers may be too high.*
 
-The models do better than guessing, although they never saw a real crash in training. The differences between the sets are too small to say which one is better. We are now trying [a few more changes](docs/experiment-plan.md#10-changes) to the model, each one planned before its full run. We lock everything by 2 January and then open the test set once. More numbers are in the [results](results/README.md).
+The model never saw a real crash in training. On validation, the generated scenes did not help more than real roads, and the advantage of B over C is not stable: it becomes small when the training cars are drawn again. More numbers are in the [results](results/README.md).
 
 ## What the grades mean
 

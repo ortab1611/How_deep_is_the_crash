@@ -17,9 +17,10 @@ They run in this order. The numbers continue from the notebooks of the [early st
 | [17_newer_scene_model_trial](17_newer_scene_model_trial.ipynb) | A trial on 10 cars: a newer model, [FLUX.1 Fill](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev), paints the street (set C2). The trial failed, so the full set was not made |
 | [18_crash_scenes](18_crash_scenes.ipynb) | Set C3: the model of version C paints the cars in places where crashes happen, first a trial on 10 cars |
 | [19_train_on_C3](19_train_on_C3.ipynb) | Trains the kept model once on C3 and compares it with B and C on validation |
+| [20_test](20_test.ipynb) | The test. It first checks all the saved models without the test photos, and then opens the test once |
 
 **Checked by eye.** We looked at every cut-out and every training picture. The automatic check in notebook 13 finds many of the pictures where the model added something to the car, but not all of them.
 
-**Where they run.** Notebooks 12, 13 and 13b need a GPU on Kaggle or Colab. Notebooks 14 and 14b need any GPU, also a Mac with Apple silicon. Notebooks 13c, 14c, 14d, 15 and 16 need no GPU. Notebook 18 needs a GPU on Colab. Notebook 17 needs a Mac with Apple silicon and a Python environment of its own.
+**Where they run.** Notebooks 12, 13 and 13b need a GPU on Kaggle or Colab. Notebooks 14 and 14b need any GPU, also a Mac with Apple silicon. Notebooks 13c, 14c, 14d, 15 and 16 need no GPU. Notebooks 18 and 20 need a GPU on Colab. Notebook 17 needs a Mac with Apple silicon and a Python environment of its own.
 
 All notebooks are stored without outputs, because the outputs show private photos.
