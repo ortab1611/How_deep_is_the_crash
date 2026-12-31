@@ -1,5 +1,48 @@
 # Results
 
+## Test (31 December 2026)
+
+71 photos of real crashes, photographed at the scene: 29 light, 21 moderate and 21 severe. The test was opened once, after everything was [locked](../docs/experiment-plan.md#11-the-lock). Made with notebook [20](../notebooks/20_test.ipynb).
+
+**Main result: no clear difference between C and B.** C minus B is +0.042 in macro-F1, with a 95% interval from -0.063 to 0.151. We cannot say that generated scenes teach the model better than real road photos, or worse.
+
+| Set | Macro-F1 | 95% interval | Light found | Moderate found | Severe found |
+| :-- | --: | :-- | --: | --: | --: |
+| B: pasted on real roads | 0.558 | 0.446 to 0.661 | 18 of 29 | 5 of 21 | 19 of 21 |
+| C: generated scenes | 0.600 | 0.488 to 0.703 | 20 of 29 | 7 of 21 | 17 of 21 |
+| B+C | 0.556 | 0.444 to 0.658 | 20 of 29 | 5 of 21 | 17 of 21 |
+| B+B | 0.556 | 0.450 to 0.658 | 22 of 29 | 4 of 21 | 17 of 21 |
+| C3: places where crashes happen | 0.525 | 0.419 to 0.626 | 19 of 29 | 4 of 21 | 17 of 21 |
+| A: original laboratory photos | 0.517 | 0.391 to 0.626 | 16 of 29 | 14 of 21 | 7 of 21 |
+
+Guessing gives a macro-F1 of about 0.33.
+
+Secondary comparisons:
+
+| Comparison | Difference in macro-F1 | 95% interval | Result |
+| :-- | --: | :-- | :-- |
+| B+C minus B | -0.002 | -0.098 to 0.094 | no clear difference |
+| B+C minus B+B | 0.000 | -0.075 to 0.079 | no clear difference |
+| B minus A | +0.041 | -0.083 to 0.164 | no clear difference |
+| C3 minus C | -0.075 | -0.183 to 0.029 | no clear difference |
+| C3 minus B | -0.033 | -0.115 to 0.046 | no clear difference |
+
+- **B did not keep its advantage.** B was better than C on validation (0.614 and 0.542), and C is slightly higher on the test. When the training cars are drawn again 400 times, B is higher than C in 45% of them.
+- **The models recognise severe damage well.** The AUC for `severe` is 0.87 for B, 0.87 for C and 0.85 for C3. A mix-up of light and severe is rare: 3 of 71 cars for B and 2 for C.
+- **Moderate is the weak grade.** The model trained on B calls 11 of the 21 moderate cars severe and 5 light. The model trained on C calls 7 severe and 7 light.
+- A is different: it calls 40 of the 71 cars moderate and finds only 7 of the 21 severe ones.
+
+Reference models, macro-F1:
+
+| Model | A | B | C | B+C | B+B |
+| :-- | --: | --: | --: | --: | --: |
+| Version before, average of 5 seeds | 0.547 | 0.538 | 0.551 | 0.562 | 0.534 |
+| DINOv2-base | 0.544 | 0.566 | 0.525 | 0.543 | 0.566 |
+
+CLIP without training reached 0.439. These models also show no clear difference between C and B.
+
+The first attempt to run the notebook stopped when it connected to Google Drive, before any test photo was read. The same notebook was then run again without changes.
+
 ## Validation, first round (29 December 2026)
 
 98 photos of real crashes, 5 seeds. The model is DINOv2-small with a new linear layer, and its last two blocks are trained too. All sets get the same number of training steps. Made with notebooks [14](../notebooks/14_train_damage_grade.ipynb) and [15](../notebooks/15_compare_sets.ipynb).
@@ -92,7 +135,3 @@ CLIP compares every photo with written descriptions of the grades. Its macro-F1 
 
 - **C2**, painted by the newer FLUX.1 Fill, stopped after a trial. Only 2 of 10 pictures were good, because the model painted extra car parts.
 - **C3**, with places where crashes happen, reached 0.537. C3 minus C is -0.005 (-0.079 to 0.073), no clear difference. C3 minus B is -0.077 (-0.140 to -0.021), so B is better. Made with notebooks [18](../notebooks/18_crash_scenes.ipynb) and [19](../notebooks/19_train_on_C3.ipynb).
-
-## Test
-
-Not opened yet. Everything is locked in [section 11 of the plan](../docs/experiment-plan.md#11-the-lock), and the test will be opened once.
