@@ -16,6 +16,7 @@ They run in this order. The numbers continue from the notebooks of the [early st
 | [16_zero_shot](16_zero_shot.ipynb) | A reference point: CLIP grades the damage without any training |
 | [17_newer_scene_model_trial](17_newer_scene_model_trial.ipynb) | A trial on 10 cars: a newer model, [FLUX.1 Fill](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev), paints the street (set C2). The trial failed, so the full set was not made |
 | [18_crash_scenes](18_crash_scenes.ipynb) | Set C3: the model of version C paints the cars in places where crashes happen, first a trial on 10 cars |
+| [19_train_on_C3](19_train_on_C3.ipynb) | Trains the kept model once on C3 and compares it with B and C on validation |
 
 **Checked by eye.** We looked at every cut-out and every training picture. The automatic check in notebook 13 finds many of the pictures where the model added something to the car, but not all of them.
 
