@@ -175,3 +175,5 @@ One picture took 1.4 minutes on a Mac with 128 GB of memory, so time was not the
 6. This is the last set we add. We lock by the evening of 2 January 2027, with or without C3.
 
 **Result of the trial (30 December, evening): we go on.** 9 of the 10 pictures were good. In the tenth, the model painted a long antenna on the roof, so that picture is painted again. No parts were added next to the crushed front in any of them. Two of the ten needed a second try because of the filter. One painting took about 16 seconds on a T4 GPU.
+
+**All the pictures (31 December).** The 307 pictures were painted and every one was checked by eye. 13 were painted again, the one from the trial and 12 more: in two of them the car seemed to float above the road, and in the others something outside the car looked like a part of it or like more damage. The new pictures of these 13 were good. The model was not trained on C3 before this check.
