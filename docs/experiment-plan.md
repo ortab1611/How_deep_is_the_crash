@@ -229,3 +229,5 @@ Written on 31 December 2026, before the test set was opened. Nothing below chang
 **Reference models, for comparison only.** The version before the simple model, where the last two blocks of DINOv2 are trained, DINOv2-base, and CLIP without training.
 
 **How the test is opened.** Notebook 20 first runs without the test photos and checks that every saved model gives the same answers on validation as before. It then writes a fingerprint of every model file. The test runs once, and it stops before opening the photos if any file has changed.
+
+**The rehearsal (31 December).** It passed. All 36 model files, and CLIP, gave exactly the same answers on the 98 validation photos as before. Fingerprint (SHA-256) of the 36 model files together: `10d7d3b0a19732c5df51db6167897fd5724a01a077daa5ebe9ede1beca878b3b`. The test photos were not opened.
