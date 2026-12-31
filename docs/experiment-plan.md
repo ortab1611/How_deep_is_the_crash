@@ -177,3 +177,17 @@ One picture took 1.4 minutes on a Mac with 128 GB of memory, so time was not the
 **Result of the trial (30 December, evening): we go on.** 9 of the 10 pictures were good. In the tenth, the model painted a long antenna on the roof, so that picture is painted again. No parts were added next to the crushed front in any of them. Two of the ten needed a second try because of the filter. One painting took about 16 seconds on a T4 GPU.
 
 **All the pictures (31 December).** The 307 pictures were painted and every one was checked by eye. 13 were painted again, the one from the trial and 12 more: in two of them the car seemed to float above the road, and in the others something outside the car looked like a part of it or like more damage. The new pictures of these 13 were good. The model was not trained on C3 before this check.
+
+**Result on validation (31 December): C3 does not help.** Macro-F1 of the kept model, trained once on each set:
+
+| Set | macro-F1 | light found | moderate found | severe found |
+|---|---|---|---|---|
+| B | 0.614 | 0.58 | 0.58 | 0.69 |
+| C | 0.542 | 0.61 | 0.52 | 0.50 |
+| C3 | 0.537 | 0.61 | 0.39 | 0.62 |
+
+C3 minus C is -0.005 (95% interval -0.079 to 0.073), no clear difference. C3 minus B is -0.077 (-0.140 to -0.021), so B is better. B and C gave the same scores as in attempt 1.
+
+So the reason we guessed, that the scenes in C do not look like the places of real crashes, is not supported. A look at the results afterwards, not planned before: on laboratory cars that the model did not see, B, C and C3 are about the same (0.627, 0.637 and 0.657), also when the model is trained on one set and tested on another (0.615 to 0.653). The gap to B appears only on real photos, and we do not know why.
+
+This was the last set. The next step is the lock.
