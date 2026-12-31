@@ -33,22 +33,24 @@ The pixels of the car always come from the original photo, so the damage stays a
 
 ## Where we are
 
-*31 December 2026.* The model and all the settings are [locked](docs/experiment-plan.md#11-the-lock). The test set of real crashes is still closed, and it will be opened once.
+*31 December 2026.* The test set of real crashes was opened once, after everything was [locked](docs/experiment-plan.md#11-the-lock).
 
-| Trained on | Pictures | Macro-F1 on validation |
-| :-- | --: | --: |
-| **B**: pasted on real roads | 307 | 0.614 |
-| **B+B**: two real roads for every car | 614 | 0.560 |
-| **B+C**: both | 614 | 0.550 |
-| **C**: generated scenes | 307 | 0.542 |
-| **C3**: generated places where crashes happen | 307 | 0.537 |
-| **A**: the original laboratory photos | 307 | 0.481 |
-| Guessing | | about 0.33 |
-| CLIP, without training | | 0.281 |
+**There is no clear difference between generated scenes and real road photos.** C minus B is +0.042 in macro-F1, with a 95% interval from -0.063 to 0.151.
 
-*98 photos of real crashes. The settings were chosen on the same photos, so these numbers may be too high.*
+| Trained on | Pictures | Validation, 98 photos | Test, 71 photos |
+| :-- | --: | --: | --: |
+| **B**: pasted on real roads | 307 | 0.614 | 0.558 |
+| **C**: generated scenes | 307 | 0.542 | 0.600 |
+| **B+C**: both | 614 | 0.550 | 0.556 |
+| **B+B**: two real roads for every car | 614 | 0.560 | 0.556 |
+| **C3**: generated places where crashes happen | 307 | 0.537 | 0.525 |
+| **A**: the original laboratory photos | 307 | 0.481 | 0.517 |
+| CLIP, without training | | 0.281 | 0.439 |
+| Guessing | | about 0.33 | about 0.33 |
 
-The model never saw a real crash in training. On validation, the generated scenes did not help more than real roads, and the advantage of B over C is not stable: it becomes small when the training cars are drawn again. More numbers are in the [results](results/README.md).
+*Macro-F1. The settings were chosen on the validation photos.*
+
+The model never saw a real crash in training, and it does better than guessing on real crashes. It finds most of the severe cars, 19 of 21 with B and 17 of 21 with C. Moderate damage is hard: only 5 and 7 of 21 are found. More numbers are in the [results](results/README.md).
 
 ## What the grades mean
 

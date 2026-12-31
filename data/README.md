@@ -6,7 +6,7 @@ The photos, the generated pictures and the answers for single cars are not in th
 | :-- | --: | --: | :-- |
 | Training | 307 | 252 | Laboratory crash tests from the [NHTSA Vehicle Crash Test Database](https://www.nhtsa.gov/research-data/databases-and-software), and one car from MwRSF |
 | Validation | 98 | 98 | Real crashes from NHTSA's [Crash Investigation Sampling System (CISS)](https://www.nhtsa.gov/crash-data-systems/crash-investigation-sampling-system), photographed after towing |
-| Test | 71 | 71 | Real crashes from CISS, photographed at the scene. Closed until everything is locked |
+| Test | 71 | 71 | Real crashes from CISS, photographed at the scene. Opened once, on 31 December 2026 |
 
 The number of cars in each grade is in the [experiment plan](../docs/experiment-plan.md#4-data). In the training set, a car that was also photographed before its test counts as two cars, one of them light. There are 17 of these.
 
