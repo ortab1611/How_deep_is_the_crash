@@ -33,7 +33,7 @@ Number of cars:
 | :-- | --: | --: | --: | :-- |
 | Training | 37 + 17 undamaged | 115 | 83 | Laboratory crash tests: NHTSA, and one car from MwRSF |
 | Validation | 33 | 33 | 32 | Real crashes (CISS), photographed after towing |
-| Test | 30 | 21 | 21 | Real crashes (CISS), photographed at the scene |
+| Test | 29 | 21 | 21 | Real crashes (CISS), photographed at the scene |
 
 The 17 undamaged cars count as light. CISS photos are never used for training.
 
@@ -68,7 +68,7 @@ The test set is opened once, after the model and all settings are locked. Nothin
 
 ## 9. Known limits
 
-- The test set is small (72 cars), so small differences may not be detected.
+- The test set is small (71 cars), so small differences may not be detected.
 - Test photos were selected for quality and include no night photos. Results may not hold for poor or dark photos.
 - Some training cars are close to the border between two grades, so their grade is less certain.
 - We deliberately added light cars to the test set, so it does not show how common each grade is in real crashes. This is another reason to look at each grade separately.
@@ -191,3 +191,43 @@ C3 minus C is -0.005 (95% interval -0.079 to 0.073), no clear difference. C3 min
 So the reason we guessed, that the scenes in C do not look like the places of real crashes, is not supported. A look at the results afterwards, not planned before: on laboratory cars that the model did not see, B, C and C3 are about the same (0.627, 0.637 and 0.657), also when the model is trained on one set and tested on another (0.615 to 0.653). The gap to B appears only on real photos, and we do not know why.
 
 This was the last set. The next step is the lock.
+
+#### Why C scores lower than B: a look at the validation results (31 December, not planned before)
+
+No model was changed and no setting was chosen here.
+
+- **The kind of scene is not linked to the grade.** Day, night and parking lot are shared out equally between the grades in B and in C, and so are the 18 roads of B.
+- **Both models react to the background about equally.** When only the background of a laboratory car changes, each model changes its answer for about 15% to 20% of the pictures.
+- **B, C and C3 separate the severe cars from the others equally well.** The AUC is 0.80 for all three. The model trained on C says `severe` less often, 26 times against 38 for B, so it misses more severe cars.
+- **The gap depends on which cars were in the training set.** We drew the training cars again 400 times. B scored higher than C in 67% of them, and the average difference was 0.02.
+
+So the gap on validation may be partly luck. We do not move the border between the grades for C, because that would fit the model to these 98 photos.
+
+## 11. The lock
+
+Written on 31 December 2026, before the test set was opened. Nothing below changes after we see the test results.
+
+**The model.** DINOv2-small exactly as downloaded, and one linear layer on top of it (logistic regression, `C = 0.003`), with the settings of attempt 1. There is one trained model for each set: A, B, C, B+C, B+B and C3.
+
+**The test set.** 71 photos of 71 cars: 29 light, 21 moderate and 21 severe.
+
+- The list had 72 photos. One light car is missing (`2406149_v1`), because we have no file for it. It was removed before any model saw the test photos.
+- The photos were chosen by eye for quality before any model was trained. The models have not seen them.
+- Two photos are small, 180 x 240 and 320 x 240 pixels. They stay in the test.
+- The photos are resized in the same way as the validation photos.
+- Fingerprint (SHA-256) of the table and the photos: `a047c0cc9c1befac8529f0aa99afcf03993fde385e66be43c94994475ad7cbbc`.
+
+**The main result.** Macro-F1 of C minus B, with a 95% interval from drawing the test cars again 10,000 times. The rule in section 7 decides.
+
+**Secondary results.** They do not change the main result.
+
+- B+C minus B, B+C minus B+B, B minus A, C3 minus C, and C3 minus B.
+- How many cars of each grade every model finds.
+- The AUC for `severe` of B, C and C3.
+- The difference between the sets when the training cars are drawn again 400 times. We added this check and the AUC after the look at the validation results above.
+
+**Reference models, for comparison only.** The version before the simple model, where the last two blocks of DINOv2 are trained, DINOv2-base, and CLIP without training.
+
+**How the test is opened.** Notebook 20 first runs without the test photos and checks that every saved model gives the same answers on validation as before. It then writes a fingerprint of every model file. The test runs once, and it stops before opening the photos if any file has changed.
+
+**The rehearsal (31 December).** It passed. All 36 model files, and CLIP, gave exactly the same answers on the 98 validation photos as before. Fingerprint (SHA-256) of the 36 model files together: `10d7d3b0a19732c5df51db6167897fd5724a01a077daa5ebe9ede1beca878b3b`. The test photos were not opened.
