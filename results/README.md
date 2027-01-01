@@ -41,6 +41,17 @@ Reference models, macro-F1:
 
 CLIP without training reached 0.439. These models also show no clear difference between C and B.
 
+### Where the models are wrong
+
+We looked at the test photos only after the test, and nothing was changed because of it. The models trained on B and on C are both wrong on 22 of the 71 cars. CISS also recorded how deep every car was crushed, in centimetres, so we can compare.
+
+- **The answers follow the measured depth.** The rank correlation between the predicted grade and the deepest measured crush is 0.69 for B and 0.66 for C.
+- **Some cars look worse than they are: 15 of the 22.** Eight light cars got a higher grade, and seven moderate cars were called severe. Most of them have a torn bumper or loose parts. One of the light cars was crushed by only 1 cm, but its bumper hangs off, and both models called it moderate.
+- **Some damage is hard to see: 7 of the 22.** Five moderate cars were called light, and two severe cars got a lower grade. In most of them the front is turned away or hidden by another car, or the bumper is still in place. One car was crushed by 100 cm, but it was photographed from behind, and both models called it light.
+- **In moderate cars, depth does not explain the errors.** The median crush is 27 cm for those that B called light, 32 cm for those it got right, and 30 cm for those it called severe.
+
+The two groups were sorted by eye, and the answers were known, so the reasons are our reading of the photos and not a measurement.
+
 The first attempt to run the notebook stopped when it connected to Google Drive, before any test photo was read. The same notebook was then run again without changes.
 
 ## Validation, first round (29 December 2026)
