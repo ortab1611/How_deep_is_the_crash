@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crush"
+version = "1.0.0"
+description = "Grade the damage of a crashed car from one photo"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "pillow", "scikit-learn", "opencv-python-headless", "pyyaml", "matplotlib", "torch", "transformers"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["download: needs the internet, to download DINOv2-small"]

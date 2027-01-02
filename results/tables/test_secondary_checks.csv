@@ -1,0 +1,10 @@
+check,what,value,low,high
+AUC of severe,B,0.866667,0.774632,0.946197
+AUC of severe,C,0.873333,0.788244,0.946154
+AUC of severe,C3,0.854286,0.758582,0.934225
+AUC of severe,C minus B,0.006667,-0.026903,0.04381
+AUC of severe,C3 minus B,-0.012381,-0.051953,0.025308
+training cars drawn again,"C minus B, macro-F1",0.007532,-0.084649,0.093554
+training cars drawn again,"B higher than C, share",0.445,,
+training cars drawn again,"C3 minus B, macro-F1",-0.009686,-0.089103,0.080033
+training cars drawn again,"B higher than C3, share",0.5775,,

@@ -1,0 +1,37 @@
+# The locked model. Every training set uses exactly these settings.
+grades: [light, moderate, severe]
+
+picture:
+  size: 448                # the longer side becomes 448, then black is added to make a square
+  resize: bicubic
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+backbone:
+  name: facebook/dinov2-small
+  trained: false           # used exactly as downloaded
+  output: CLS token, 384 numbers
+
+head:                      # the only part that is trained
+  scaling: mean 0 and standard deviation 1, measured on the training pictures
+  type: logistic regression
+  penalty: l2
+  C: 0.003                 # smaller = stronger regularization. Chosen on laboratory cars
+  class_weight: balanced
+  solver: lbfgs
+  max_iter: 3000
+  random_seed: none needed, every run gives the same model
+
+sets:                      # name of the model: the pictures it is trained on
+  A: [A]
+  B: [B]
+  C: [C]
+  B_plus_C: [B, C]
+  B_plus_B: [B, B2]
+  C3: [C3]
+
+evaluation:
+  measure: macro-F1
+  interval: 95% percentile bootstrap over cars
+  draws: 10000
+  seed: 0

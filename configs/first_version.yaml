@@ -1,0 +1,14 @@
+# The version before the simple model. Kept for comparison only.
+backbone: facebook/dinov2-small
+trained: the last two blocks of DINOv2, and one linear layer
+steps: 1000
+batch_size: 16
+optimizer: AdamW
+learning_rate_linear_layer: 0.001
+learning_rate_blocks: 0.00001
+weight_decay: 0.01
+loss: cross-entropy, grades with fewer pictures get a higher weight
+seeds: [0, 1, 2, 3, 4]
+early_stopping: none
+checkpoint: the last step
+code: notebooks/14_train_damage_grade.ipynb

@@ -1,5 +1,7 @@
 # Results
 
+The numbers behind every table and chart are in [`tables/`](tables/), and the charts are in [`visuals/`](../visuals/README.md).
+
 ## Test (31 December 2026)
 
 71 photos of real crashes, photographed at the scene: 29 light, 21 moderate and 21 severe. The test was opened once, after everything was [locked](../docs/experiment-plan.md#11-the-lock). Made with notebook [20](../notebooks/20_test.ipynb).
@@ -40,6 +42,21 @@ Reference models, macro-F1:
 | DINOv2-base | 0.544 | 0.566 | 0.525 | 0.543 | 0.566 |
 
 CLIP without training reached 0.439. These models also show no clear difference between C and B.
+
+![Confusion tables of the models trained on B and on C](../visuals/test_confusion.png)
+
+### Where the models are wrong
+
+![Three test cars that both models got wrong](../visuals/error_examples.jpg)
+
+We looked at the test photos only after the test, and nothing was changed because of it. The models trained on B and on C are both wrong on 22 of the 71 cars. CISS also recorded how deep every car was crushed, in centimetres, so we can compare.
+
+- **The answers follow the measured depth.** The rank correlation between the predicted grade and the deepest measured crush is 0.69 for B and 0.66 for C.
+- **Some cars look worse than they are: 15 of the 22.** Eight light cars got a higher grade, and seven moderate cars were called severe. Most of them have a torn bumper or loose parts. One of the light cars was crushed by only 1 cm, but its bumper hangs off, and both models called it moderate.
+- **Some damage is hard to see: 7 of the 22.** Five moderate cars were called light, and two severe cars got a lower grade. In most of them the front is turned away or hidden by another car, or the bumper is still in place. One car was crushed by 100 cm, but it was photographed from behind, and both models called it light.
+- **In moderate cars, depth does not explain the errors.** The median crush is 27 cm for those that B called light, 32 cm for those it got right, and 30 cm for those it called severe.
+
+The two groups were sorted by eye, and the answers were known, so the reasons are our reading of the photos and not a measurement.
 
 The first attempt to run the notebook stopped when it connected to Google Drive, before any test photo was read. The same notebook was then run again without changes.
 
@@ -103,7 +120,7 @@ Same photos. Each attempt changes one thing, and a change is kept only if the av
 | C | 0.515 | 0.542 | 0.551 | 0.544 |
 | B+C | 0.530 | 0.550 | 0.550 | 0.533 |
 | B+B | 0.526 | 0.560 | 0.561 | 0.584 |
-| Average of B, C and B+C | 0.516 | **0.569** | 0.572 | 0.550 |
+| Average of B, C and B+C | 0.516 | **0.569** | 0.572 | 0.549 |
 
 **We keep the simpler model.** DINOv2-small is not trained at all, and one linear layer with strong regularization is added. Attempts 2 and 3 did not add 0.02 to it.
 

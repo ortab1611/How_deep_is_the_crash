@@ -1,0 +1,15 @@
+model,comparison,difference,low,high,result
+1. simple model (kept),C minus B,0.041952,-0.063326,0.150591,no clear difference
+1. simple model (kept),B+C minus B,-0.002446,-0.098399,0.09421,no clear difference
+1. simple model (kept),B+C minus B+B,-0.000348,-0.07496,0.078716,no clear difference
+1. simple model (kept),B minus A,0.041476,-0.08292,0.164048,no clear difference
+1. simple model (kept),C3 minus C,-0.07535,-0.183228,0.029136,no clear difference
+1. simple model (kept),C3 minus B,-0.033398,-0.115198,0.045897,no clear difference
+3. DINOv2-base,C minus B,-0.041089,-0.102224,0.019232,no clear difference
+3. DINOv2-base,B+C minus B,-0.023734,-0.062182,0.0,no clear difference
+3. DINOv2-base,B+C minus B+B,-0.023674,-0.059226,0.0,no clear difference
+3. DINOv2-base,B minus A,0.02274,-0.086231,0.136553,no clear difference
+first version (two blocks trained),C minus B,0.013315,-0.038976,0.066336,no clear difference
+first version (two blocks trained),B+C minus B,0.024179,-0.019132,0.06791,no clear difference
+first version (two blocks trained),B+C minus B+B,0.02742,-0.021234,0.080049,no clear difference
+first version (two blocks trained),B minus A,-0.008969,-0.062274,0.047235,no clear difference
