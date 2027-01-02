@@ -1,0 +1,44 @@
+# How the scenes of sets C and C3 were painted.
+# Made from notebooks 13 and 18. A test checks that the two stay the same.
+
+model: yahoo-inc/photo-background-generation
+steps: 30
+guidance: 7.5
+controlnet_strength: 1.0
+painted_at: [768, 576]
+saved_at: [1024, 768]
+
+# The same shares inside every grade and every photo angle, so the scene says nothing about the grade
+share_of_scenes: {day: 0.5, parking: 0.25, night: 0.25}
+
+filter:
+  model: facebook/sam-vit-huge
+  rule: paint again if 0.2% or more of the car's area was added outside the cut-out, above the wheels
+  limit_percent: 0.2
+  most_tries: 4
+  then: every picture is checked by eye
+
+avoid: >-
+  extra car, crash test laboratory, indoor, cartoon, painting, 3d render, blurry, text, watermark, heavy rain, snow, ice, sparks, splash, foam, ruins, rubble, destroyed building, debris, paper, plastic sheet, view from above
+
+set_C:
+  day: >-
+    a car standing on a city street, asphalt road, ordinary buildings in the background, horizon, daylight, eye-level phone photo, realistic
+  night: >-
+    a car standing on a city street at night, dark sky, street lamps, asphalt road, ordinary buildings in the background, eye-level phone photo, realistic
+  parking: >-
+    a car standing in an outdoor parking lot, asphalt ground, parked cars and trees far in the background, horizon, overcast sky, eye-level phone photo, realistic
+
+set_C3:
+  prompt: "a car standing {place}, {light}, eye-level phone photo, realistic"
+  places:
+    country road: on a two-lane country road, grass and trees along the road
+    intersection: at a wide road intersection, asphalt with lane markings, traffic lights far in the background
+    highway: on the paved shoulder of a highway, a guardrail and open land far in the background
+    houses: on a quiet residential street, houses, lawns and driveways in the background
+    roadside: on the gravel side of a road, a wire fence and low bushes in the background
+    suburb: on a wide suburban road, low shops and utility poles in the background
+  light:
+    day: "horizon, daylight"
+    parking: "horizon, overcast sky"
+    night: "at night, dark sky, street lamps"

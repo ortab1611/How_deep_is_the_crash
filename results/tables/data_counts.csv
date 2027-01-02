@@ -1,0 +1,4 @@
+split,light,moderate,severe,cars,photos
+training,54,115,83,252,307
+validation,33,33,32,98,98
+test,29,21,21,71,71

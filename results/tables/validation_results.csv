@@ -1,0 +1,28 @@
+model,set,seeds,macro_f1,recall_light,recall_moderate,recall_severe
+first version (two blocks trained),A,5,0.44757,0.569697,0.50303,0.29375
+first version (two blocks trained),B,5,0.504131,0.521212,0.381818,0.64375
+first version (two blocks trained),B+B,5,0.526156,0.545455,0.490909,0.55
+first version (two blocks trained),B+C,5,0.529562,0.563636,0.412121,0.61875
+first version (two blocks trained),C,5,0.514598,0.654545,0.333333,0.59375
+larger cars (large),A,5,0.448435,0.551515,0.6,0.225
+larger cars (large),B,5,0.480599,0.563636,0.533333,0.35625
+larger cars (large),B+B,5,0.472896,0.575758,0.551515,0.31875
+larger cars (large),B+C,5,0.500838,0.575758,0.539394,0.39375
+larger cars (large),C,5,0.476457,0.618182,0.430303,0.425
+1. simple model (kept),A,1,0.480556,0.545455,0.787879,0.1875
+1. simple model (kept),B,1,0.614189,0.575758,0.575758,0.6875
+1. simple model (kept),B+B,1,0.559605,0.636364,0.454545,0.59375
+1. simple model (kept),B+C,1,0.550127,0.606061,0.454545,0.59375
+1. simple model (kept),C,1,0.541891,0.606061,0.515152,0.5
+2. order of the grades,A,1,0.482084,0.545455,0.787879,0.1875
+2. order of the grades,B,1,0.614526,0.575758,0.575758,0.6875
+2. order of the grades,B+B,1,0.56115,0.606061,0.484848,0.59375
+2. order of the grades,B+C,1,0.550127,0.606061,0.454545,0.59375
+2. order of the grades,C,1,0.551058,0.636364,0.515152,0.5
+3. DINOv2-base,A,1,0.524205,0.454545,0.606061,0.5
+3. DINOv2-base,B,1,0.57153,0.575758,0.454545,0.6875
+3. DINOv2-base,B+B,1,0.583946,0.636364,0.484848,0.625
+3. DINOv2-base,B+C,1,0.532603,0.636364,0.454545,0.5
+3. DINOv2-base,C,1,0.543604,0.606061,0.454545,0.5625
+1. simple model (kept),C3,1,0.53716,0.606061,0.393939,0.625
+"CLIP, not trained",,1,0.280952,0.848485,0.212121,0.03125

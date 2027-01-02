@@ -1,5 +1,7 @@
 # Results
 
+The numbers behind every table and chart are in [`tables/`](tables/), and the charts are in [`visuals/`](../visuals/README.md).
+
 ## Test (31 December 2026)
 
 71 photos of real crashes, photographed at the scene: 29 light, 21 moderate and 21 severe. The test was opened once, after everything was [locked](../docs/experiment-plan.md#11-the-lock). Made with notebook [20](../notebooks/20_test.ipynb).
@@ -41,7 +43,11 @@ Reference models, macro-F1:
 
 CLIP without training reached 0.439. These models also show no clear difference between C and B.
 
+![Confusion tables of the models trained on B and on C](../visuals/test_confusion.png)
+
 ### Where the models are wrong
+
+![Three test cars that both models got wrong](../visuals/error_examples.jpg)
 
 We looked at the test photos only after the test, and nothing was changed because of it. The models trained on B and on C are both wrong on 22 of the 71 cars. CISS also recorded how deep every car was crushed, in centimetres, so we can compare.
 
@@ -114,7 +120,7 @@ Same photos. Each attempt changes one thing, and a change is kept only if the av
 | C | 0.515 | 0.542 | 0.551 | 0.544 |
 | B+C | 0.530 | 0.550 | 0.550 | 0.533 |
 | B+B | 0.526 | 0.560 | 0.561 | 0.584 |
-| Average of B, C and B+C | 0.516 | **0.569** | 0.572 | 0.550 |
+| Average of B, C and B+C | 0.516 | **0.569** | 0.572 | 0.549 |
 
 **We keep the simpler model.** DINOv2-small is not trained at all, and one linear layer with strong regularization is added. Attempts 2 and 3 did not add 0.02 to it.
 

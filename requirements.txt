@@ -1,11 +1,12 @@
-# Python 3.10 or newer. Covers the training and comparison notebooks (14, 14b, 14c, 14d, 15, 16), notebook 13c, and early_stage/scripts.
+# Python 3.10 or newer. Enough for src, scripts, tests, and notebooks 13c, 14 to 16 and 21.
 # The notebooks that cut out cars or paint scenes install their own extra packages on Colab or Kaggle.
-numpy
-pandas
-pillow
-matplotlib
-opencv-python
-scikit-learn
-torch
-torchvision
-transformers
+numpy>=1.26
+pandas>=2.0
+pillow>=10.0
+matplotlib>=3.8
+opencv-python-headless>=4.8
+scikit-learn>=1.3
+pyyaml>=6.0
+torch>=2.1
+torchvision>=0.16
+transformers>=4.40

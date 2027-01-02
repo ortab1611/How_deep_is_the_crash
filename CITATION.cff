@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it."
+title: "How Deep Is the Crush? Generated street scenes as training data for grading crash damage"
+type: software
+authors:
+  - family-names: Tabachnik
+    given-names: Or
+  - family-names: Molchanovsky
+    given-names: Leonid
+  - family-names: Vishnevski
+    given-names: Nathan Hai
+repository-code: "https://github.com/ortab1611/How_deep_is_the_crash"
+license: MIT

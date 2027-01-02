@@ -1,5 +1,7 @@
 # Notebooks
 
+The notebooks are the record of the work: each one is the code that made the pictures or the results at that step. The final method is also written as a small Python package in [`src/crush/`](../src/crush/), which is easier to read and to run. The steps are explained in [the pipeline](../docs/pipeline.md).
+
 They run in this order. The numbers continue from the notebooks of the [early stage](../early_stage/README.md), 01 to 11.
 
 | Notebook | What it does |
@@ -18,9 +20,10 @@ They run in this order. The numbers continue from the notebooks of the [early st
 | [18_crash_scenes](18_crash_scenes.ipynb) | Set C3: the model of version C paints the cars in places where crashes happen, first a trial on 10 cars |
 | [19_train_on_C3](19_train_on_C3.ipynb) | Trains the kept model once on C3 and compares it with B and C on validation |
 | [20_test](20_test.ipynb) | The test. It first checks all the saved models without the test photos, and then opens the test once |
+| [21_try_it](21_try_it.ipynb) | Try the model on six real crashes or on your own photo ([open in Colab](https://colab.research.google.com/github/ortab1611/How_deep_is_the_crash/blob/main/notebooks/21_try_it.ipynb)) |
 
 **Checked by eye.** We looked at every cut-out and every training picture. The automatic check in notebook 13 finds many of the pictures where the model added something to the car, but not all of them.
 
-**Where they run.** Notebooks 12, 13 and 13b need a GPU on Kaggle or Colab. Notebooks 14 and 14b need any GPU, also a Mac with Apple silicon. Notebooks 13c, 14c, 14d, 15 and 16 need no GPU. Notebooks 18 and 20 need a GPU on Colab. Notebook 17 needs a Mac with Apple silicon and a Python environment of its own.
+**Where they run.** Notebooks 12, 13 and 13b need a GPU on Kaggle or Colab. Notebooks 14 and 14b need any GPU, also a Mac with Apple silicon. Notebooks 13c, 14c, 14d, 15, 16 and 21 need no GPU. Notebooks 18 and 20 need a GPU on Colab. Notebook 17 needs a Mac with Apple silicon and a Python environment of its own.
 
 All notebooks are stored without outputs, because the outputs show private photos.
